@@ -1,0 +1,16 @@
+node_modules
+
+.next
+out
+build
+dist
+
+.env*
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+public
+
+next-env.d.ts
