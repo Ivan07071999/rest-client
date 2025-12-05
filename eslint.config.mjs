@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
       'eol-last': ['error', 'always'],
       indent: ['error', 2, { SwitchCase: 1 }],
       'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0 }],
+      'semi-spacing': ['error', { before: false, after: true }],
       'no-trailing-spaces': 'error',
       'space-infix-ops': 'error',
       'keyword-spacing': 'error',
