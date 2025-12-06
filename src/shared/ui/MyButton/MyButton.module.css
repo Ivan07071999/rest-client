@@ -1,0 +1,16 @@
+.custom-button {
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  border: none;
+  background: #056bfae0;
+  cursor: pointer;
+  box-sizing: content-box;
+  transition: 0.3s ease;
+}
+
+.custom-button:hover {
+  background: #056DFA;
+}

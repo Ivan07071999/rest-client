@@ -1,0 +1,19 @@
+.switch-lang-container {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  gap: 10px;
+}
+
+.select {
+  padding: 0.2rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.option {
+  font-size: 0.8rem;
+}

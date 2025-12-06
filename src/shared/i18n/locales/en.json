@@ -1,5 +1,17 @@
 {
   "Header": {
-    "title": "Postman"
+    "title": "Postman",
+    "switcher": "Switch language",
+    "buttons": {
+      "sing-in": "Sign in",
+      "sing-up": "Sign up"
+    }
+  },
+  "HomeSection": {
+    "head": "Welcome!",
+    "title": "Log in or register"
+  },
+  "Footer": {
+    "title": "2025 year"
   }
 }
