@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import LocaleSwitcher from '@/shared/LocaleSwitcher/LocaleSwitcher';
 import logo from '../../../../public/logo.png';
 import MyButton from '../MyButton/MyButton';
@@ -17,7 +18,9 @@ export const Header = () => {
       <LocaleSwitcher />
       <div className={styles['buttons-container']}>
         <MyButton>{t('Header.buttons.sing-in')}</MyButton>
-        <MyButton>{t('Header.buttons.sing-up')}</MyButton>
+        <Link href="/registr">
+          <MyButton>{t('Header.buttons.sing-up')}</MyButton>
+        </Link>
       </div>
     </header>
   );

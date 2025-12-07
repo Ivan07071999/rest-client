@@ -13,5 +13,19 @@
   },
   "Footer": {
     "title": "2025 year"
+  },
+  "Registration": {
+    "head": "Create account",
+    "workEmail": "Work email",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "submitValue": "Summit",
+    "placeholders": {
+      "workEmail": "Enter your email",
+      "username": "Enter your username",
+      "password": "Enter your password",
+      "confirmPassword": "Confirm password"
+    }
   }
 }

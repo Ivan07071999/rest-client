@@ -1,0 +1,16 @@
+.custom-input {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  border: 1px solid #ccc;
+}
+
+.custom-input::placeholder {
+  opacity: 0.5;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: #1778f2;
+}

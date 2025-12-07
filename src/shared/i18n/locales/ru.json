@@ -13,5 +13,19 @@
   },
   "Footer": {
     "title": "2025 год"
+  },
+  "Registration": {
+    "head": "Создать аккаунт",
+    "workEmail": "Рабочая почта",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "submitValue": "Отправить",
+    "placeholders": {
+      "workEmail": "Введите ваш email",
+      "username": "Введите ваше имя пользователя",
+      "password": "Введите ваш пароль",
+      "confirmPassword": "Подтвердите пароль"
+    }
   }
 }
