@@ -3,8 +3,9 @@
     "title": "Postman",
     "switcher": "Switch language",
     "buttons": {
-      "sing-in": "Sign in",
-      "sing-up": "Sign up"
+      "signin": "Sign in",
+      "signout": "Sign out",
+      "signUp": "Sing up"
     }
   },
   "HomeSection": {
@@ -15,17 +16,45 @@
     "title": "2025 year"
   },
   "Registration": {
-    "head": "Create account",
+    "signUpHead": "Create account",
+    "signinHead": "Sign in",
     "workEmail": "Work email",
     "username": "Username",
     "password": "Password",
+    "showPassword": "Show password",
     "confirmPassword": "Confirm password",
-    "submitValue": "Summit",
+    "agreement": "Agree to the privacy policy",
+    "submitValue": "Submit",
     "placeholders": {
       "workEmail": "Enter your email",
       "username": "Enter your username",
       "password": "Enter your password",
       "confirmPassword": "Confirm password"
+    },
+    "googleButton": "Signin with Google",
+    "validation": {
+      "email": "Invalid email address",
+      "username": {
+        "min": "Username must be at least 4 characters",
+        "max": "Username must be no more than 12 characters."
+      },
+      "password": {
+        "min": "Password must be at least 6 characters",
+        "max": "Password must be at more 16 characters",
+        "uppercase": "Password must contain at least one uppercase letter",
+        "lowercase": "Password must contain at least one lowercase letter",
+        "numbers": "Password must contain at least one number"
+      },
+      "confirmPassword": {
+        "min": "Password must be at least 6 characters",
+        "max": "Password must be at least 16 characters"
+      },
+      "agreement": "You must agree to the terms and conditions",
+      "matchPassword": "Passwords do not match"
+    },
+    "GoogleButton": {
+      "signin": "Sign in with Google",
+      "signUp": "Sign up with Google"
     }
   }
 }

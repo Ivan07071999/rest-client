@@ -1,80 +1,97 @@
 'use client';
+
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import MyInput from '@/shared/ui/MyInput/MyInput';
 import './SignUpForm.css';
+import GoogleButton from '@/shared/ui/MailButton/GoogleButton';
 
 type FormData = {
   email: string;
-  username: string;
   password: string;
-  confirmPassword: string;
+  agreement: boolean;
 };
 
-const schema = z
-  .object({
-    email: z.string().email('incorrect email'),
-    username: z
-      .string()
-      .min(4, 'Username must be at least 4 characters')
-      .max(12, 'Username must be at least 12 characters'),
+const FunctionSchema = () => {
+  const t = useTranslations('Registration.validation');
+
+  const schema = z.object({
+    email: z.email({ message: t('email') }).refine((value) => {
+      const atIndex = value.indexOf('@');
+      return (
+        atIndex > 0 &&
+        atIndex < value.length - 1 &&
+        value.indexOf('@', atIndex + 1) === -1
+      );
+    }),
     password: z
       .string()
-      .min(6, 'Password must be at least 6 characters')
-      .max(16, 'Password must be at least 16 characters')
+      .min(6, t('password.min'))
+      .max(16, t('password.max'))
       .refine((password) => /[A-Z]/.test(password), {
-        message: 'Password must contain at least one uppercase letter',
+        message: t('password.uppercase'),
       })
       .refine((password) => /[a-z]/.test(password), {
-        message: 'Password must contain at least one lowercase letter',
+        message: t('password.uppercase'),
       })
       .refine((password) => /[0-9]/.test(password), {
-        message: 'Password must contain at least one number',
+        message: t('password.numbers'),
       }),
-    confirmPassword: z
-      .string()
-      .min(6, 'Password must be at least 6 characters')
-      .max(16, 'Password must be at least 16 characters'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
+    agreement: z.boolean().refine((val) => val === true, {
+      message: t('agreement'),
+    }),
   });
 
+  return schema;
+};
+
 const SignUpForm = () => {
+  const router = useRouter();
   const t = useTranslations('Registration');
   const {
     register,
     formState: { errors, isValid },
     handleSubmit,
-    setError,
-    setValue,
-    setFocus,
   } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(FunctionSchema()),
     mode: 'onBlur',
   });
 
-  const password = useRef<HTMLInputElement>(null);
-  const confirmPassword = useRef<HTMLInputElement>(null);
+  const [passwordType, setPasswordType] = useState('password');
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = async (data: FormData) => {
     console.log(data);
-
+    const res = await signIn('credentials', {
+      email: data.email,
+      password: data.password,
+      redirect: false,
+    });
+    if (res && !res.error) {
+      router.push('/profile');
+    } else {
+      console.log(res);
+    }
   };
 
-  const showPassword = () => {
+  const handleShowPassword = () => {
+    setPasswordType((prevType) =>
+      prevType === 'password' ? 'text' : 'password'
+    );
   };
 
   return (
     <div className="form-container">
-      <h2>{t('head')}</h2>
+      <h2>{t('signUpHead')}</h2>
       <form className="form" onSubmit={handleSubmit(onSubmit)}>
         <div className="form-group">
-          <label htmlFor="workEmail">{t('workEmail')}</label>
+          <label className="group-label" htmlFor="workEmail">
+            {t('workEmail')}
+          </label>
           <MyInput
             type="email"
             id="workEmail"
@@ -87,22 +104,16 @@ const SignUpForm = () => {
           )}
         </div>
         <div className="form-group">
-          <label htmlFor="username">{t('username')}</label>
+          <div className="pass-container">
+            <label className="group-label" htmlFor="password">
+              {t('password')}
+            </label>
+            <small className="toggler" onClick={handleShowPassword}>
+              {t('showPassword')}
+            </small>
+          </div>
           <MyInput
-            type="text"
-            id="username"
-            autoComplete="new-username"
-            placeholder={t('placeholders.username')}
-            {...register('username')}
-          />
-          {errors.username && (
-            <span className="error-message">{errors.username.message}</span>
-          )}
-        </div>
-        <div className="form-group">
-          <label htmlFor="password">{t('password')}</label>
-          <MyInput
-            type="password"
+            type={passwordType}
             id="password"
             autoComplete="new-password"
             placeholder={t('placeholders.password')}
@@ -112,23 +123,29 @@ const SignUpForm = () => {
             <span className="error-message">{errors.password.message}</span>
           )}
         </div>
-        <div className="form-group">
-          <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
-          <MyInput
-            type="password"
-            id="confirmPassword"
-            autoComplete="new-password"
-            placeholder={t('placeholders.confirmPassword')}
-            {...register('confirmPassword')}
-          />
-          {errors.confirmPassword && (
-            <span className="error-message">
-              {errors.confirmPassword.message}
-            </span>
+        <div className="agreement-container">
+          <label className="container">
+            {t('agreement')}
+            <input type="checkbox" {...register('agreement')} />
+            <div className="checkmark"></div>
+          </label>
+          {errors.agreement && (
+            <span className="error-message">{errors.agreement.message}</span>
           )}
         </div>
-        <input className="submit" type="submit" value={t('submitValue')} />
+        <input
+          className="submit"
+          type="submit"
+          value={t('submitValue')}
+          disabled={!isValid}
+          style={{
+            opacity: !isValid ? 0.5 : 1,
+            cursor: !isValid ? 'not-allowed' : 'pointer',
+            pointerEvents: !isValid ? 'none' : 'auto',
+          }}
+        />
       </form>
+      <GoogleButton>{t('GoogleButton.signUp')}</GoogleButton>
     </div>
   );
 };
