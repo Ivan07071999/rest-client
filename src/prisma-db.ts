@@ -5,34 +5,34 @@ const adapter = new PrismaBetterSqlite3({
   url: process.env.DATABASE_URL,
 });
 
-const prisma = new PrismaClient({ adapter });
+export const prisma = new PrismaClient({ adapter });
 
-const addUsers = async () => {
-  const count = await prisma.user.count();
-  if (count === 0) {
-    await prisma.user.createMany({
-      data: [
-        {
-          email: 'gonGondon@mail.ru',
-          password: '123qwer',
-          history: 'my reqest',
-        },
-        {
-          email: 'gonGondon1@mail.ru',
-          password: '123qwer',
-          history: 'my reqest1',
-        },
-        {
-          email: 'gonGondon2@mail.ru',
-          password: '123qwer',
-          history: 'my reqest2',
-        },
-      ],
-    });
-  }
-};
+// const addUsers = async () => {
+//   const count = await prisma.user.count();
+//   if (count === 0) {
+//     await prisma.user.createMany({
+//       data: [
+//         {
+//           email: 'gonGondon@mail.ru',
+//           password: '123qwer',
+//           history: ['my reqest'],
+//         },
+//         {
+//           email: 'gonGondon1@mail.ru',
+//           password: '123qwer',
+//           history: ['my reqest1'],
+//         },
+//         {
+//           email: 'gonGondon2@mail.ru',
+//           password: '123qwer',
+//           history: ['my reqest2'],
+//         },
+//       ],
+//     });
+//   }
+// };
 
-addUsers();
+// addUsers();
 
 // CRUD
 export async function getUsers() {

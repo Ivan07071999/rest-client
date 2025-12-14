@@ -67,3 +67,12 @@ h2 {
 .submit:hover {
   background-color: #313131;
 }
+
+.error-message {
+  height: 10px;
+  color: rgb(245, 35, 35);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+  text-align: center;
+}

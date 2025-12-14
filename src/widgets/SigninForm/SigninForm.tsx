@@ -11,7 +11,8 @@ import GoogleButton from '@/shared/ui/MailButton/GoogleButton';
 const SigninForm = () => {
   const t = useTranslations('Registration');
   const router = useRouter();
-  const [passwordType, setPasswordType] = useState('password');
+  const [passwordType, setPasswordType] = useState<string>('password');
+  const [error, setError] = useState<string>('');
 
   const handleShowPassword = () => {
     setPasswordType((prevType) =>
@@ -21,6 +22,7 @@ const SigninForm = () => {
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
+    setError('');
 
     const formData = new FormData(event.currentTarget);
 
@@ -30,10 +32,10 @@ const SigninForm = () => {
       redirect: false,
     });
 
-    if (res && res.error) {
+    if (res && !res.error) {
       router.push('/profile');
     } else {
-      console.log(res);
+      setError('Incorrect login or password');
     }
   };
 
@@ -49,6 +51,7 @@ const SigninForm = () => {
             type="email"
             id="workEmail"
             autoComplete="email"
+            name="email"
             placeholder={t('placeholders.workEmail')}
           />
         </div>
@@ -64,10 +67,12 @@ const SigninForm = () => {
           <MyInput
             type={passwordType}
             id="password"
-            autoComplete="new-password"
+            name="password"
+            autoComplete="curren-password"
             placeholder={t('placeholders.password')}
           />
         </div>
+        <span className="error-message">{error}</span>
         <button className="submit" type="submit">
           Sign in
         </button>

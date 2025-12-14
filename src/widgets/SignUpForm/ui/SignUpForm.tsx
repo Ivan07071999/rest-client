@@ -62,19 +62,45 @@ const SignUpForm = () => {
     mode: 'onBlur',
   });
 
-  const [passwordType, setPasswordType] = useState('password');
+  const [passwordType, setPasswordType] = useState<string>('password');
+  const [errorContainer, setErrorContainer] = useState<string>('');
 
   const onSubmit = async (data: FormData) => {
-    console.log(data);
-    const res = await signIn('credentials', {
-      email: data.email,
-      password: data.password,
-      redirect: false,
-    });
-    if (res && !res.error) {
-      router.push('/profile');
-    } else {
-      console.log(res);
+    try {
+      const response = await fetch('/api/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: data.email,
+          password: data.password,
+          history: []
+        }),
+      });
+
+      const result = await response.json();
+      console.log('result', result);
+
+      if (!response.ok) {
+        console.log('!res.ok');
+        setErrorContainer('User was register');
+        return;
+      }
+
+      const res = await signIn('credentials', {
+        email: data.email,
+        password: data.password,
+        redirect: false,
+      });
+
+      if (res && !res.error) {
+        router.push('/profile');
+      } else {
+        console.log(res?.error, 'Ошибка регистрации');
+      }
+    } catch (err) {
+      console.error('Ошибка сети:', err);
     }
   };
 
@@ -132,6 +158,7 @@ const SignUpForm = () => {
           {errors.agreement && (
             <span className="error-message">{errors.agreement.message}</span>
           )}
+          <div className="error-message">{errorContainer}</div>
         </div>
         <input
           className="submit"

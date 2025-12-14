@@ -1,6 +1,8 @@
-import type { AuthOptions,/* User */ } from 'next-auth';
+import type { AuthOptions /* User */ } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
+import bcrypt from 'bcryptjs';
+import { prisma } from '@/prisma-db';
 
 export const authConfig: AuthOptions = {
   providers: [
@@ -16,14 +18,27 @@ export const authConfig: AuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        // const currentUser = users.find(user =>
-        //   user.email === credentials.email);
-        // if (currentUser && currentUser.password === credentials.password) {
-        //   const { password, ...userWithoutPath } = currentUser;
-        //   return userWithoutPath as User;
-        // }
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email },
+        });
 
-        return null;
+        if (!user) {
+          return null;
+        }
+
+        const isPasswordValid = await bcrypt.compare(
+          credentials.password,
+          user.password
+        );
+
+        if (!isPasswordValid) {
+          return null;
+        };
+
+        return {
+          id: user.id.toString(),
+          email: user.email,
+        };
       },
     }),
   ],
