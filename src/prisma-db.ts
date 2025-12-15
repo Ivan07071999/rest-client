@@ -48,9 +48,10 @@ export async function getUser(id: number) {
 export async function addUser(
   email: string,
   password: string,
+  username: string,
   history: string[]
 ) {
   return prisma.user.create({
-    data: { email, password, history },
+    data: { email, password, history, username },
   });
 }

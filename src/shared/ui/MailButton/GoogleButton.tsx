@@ -10,6 +10,7 @@ import styles from './GoogleButton.module.css';
 const GoogleButton = ({ children }: { children:ReactNode }) => {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/profile';
+  console.log('searchparrams', callbackUrl);
 
   return (
     <button className={styles['google-button']} onClick={() => signIn('google', { callbackUrl })}>

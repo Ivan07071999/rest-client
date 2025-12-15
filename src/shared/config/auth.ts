@@ -1,4 +1,4 @@
-import type { AuthOptions /* User */ } from 'next-auth';
+import type { AuthOptions } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
@@ -14,6 +14,7 @@ export const authConfig: AuthOptions = {
       credentials: {
         email: { label: 'email', type: 'email', required: true },
         password: { label: 'password', type: 'password', required: true },
+        username: { label: 'username', type: 'text', required: true },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
@@ -33,15 +34,31 @@ export const authConfig: AuthOptions = {
 
         if (!isPasswordValid) {
           return null;
-        };
+        }
 
         return {
           id: user.id.toString(),
           email: user.email,
+          username: user.username,
         };
       },
     }),
   ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.username = user.username;
+      }
+      return token;
+    },
+
+    async session({ session, token }) {
+      if (token && session.user) {
+        session.user.username = token.username;
+      }
+      return session;
+    },
+  },
   pages: {
     signIn: '/signin',
   },

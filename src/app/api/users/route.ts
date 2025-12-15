@@ -4,9 +4,9 @@ import { prisma } from '@/prisma-db';
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json();
+    const { email, password, username } = await request.json();
 
-    if (!email && !password) {
+    if (!email && !password && !username) {
       return NextResponse.json(
         { error: 'Email and password is required' },
         { status: 400 }
@@ -19,7 +19,8 @@ export async function POST(request: NextRequest) {
       data: {
         email: email,
         password: hashedPassword,
-        history: []
+        username: username,
+        history: [],
       },
     });
     return NextResponse.json(newUser, { status: 201 });
@@ -31,7 +32,6 @@ export async function POST(request: NextRequest) {
         { status: 409 }
       );
     }
-
     console.error('Ошибка при создании пользователя:', err);
     return NextResponse.json(
       { error: 'Внутренняя ошибка' },

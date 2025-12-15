@@ -13,39 +13,51 @@ import GoogleButton from '@/shared/ui/MailButton/GoogleButton';
 
 type FormData = {
   email: string;
+  username: string;
   password: string;
+  confirmPassword: string;
   agreement: boolean;
 };
 
 const FunctionSchema = () => {
   const t = useTranslations('Registration.validation');
 
-  const schema = z.object({
-    email: z.email({ message: t('email') }).refine((value) => {
-      const atIndex = value.indexOf('@');
-      return (
-        atIndex > 0 &&
-        atIndex < value.length - 1 &&
-        value.indexOf('@', atIndex + 1) === -1
-      );
-    }),
-    password: z
-      .string()
-      .min(6, t('password.min'))
-      .max(16, t('password.max'))
-      .refine((password) => /[A-Z]/.test(password), {
-        message: t('password.uppercase'),
-      })
-      .refine((password) => /[a-z]/.test(password), {
-        message: t('password.uppercase'),
-      })
-      .refine((password) => /[0-9]/.test(password), {
-        message: t('password.numbers'),
+  const schema = z
+    .object({
+      email: z.email({ message: t('email') }).refine((value) => {
+        const atIndex = value.indexOf('@');
+        return (
+          atIndex > 0 &&
+          atIndex < value.length - 1 &&
+          value.indexOf('@', atIndex + 1) === -1
+        );
       }),
-    agreement: z.boolean().refine((val) => val === true, {
-      message: t('agreement'),
-    }),
-  });
+      username: z.string().min(4, t('username.min')).max(12, t('username.max')),
+      password: z
+        .string()
+        .min(6, t('password.min'))
+        .max(16, t('password.max'))
+        .refine((password) => /[A-Z]/.test(password), {
+          message: t('password.uppercase'),
+        })
+        .refine((password) => /[a-z]/.test(password), {
+          message: t('password.uppercase'),
+        })
+        .refine((password) => /[0-9]/.test(password), {
+          message: t('password.numbers'),
+        }),
+      confirmPassword: z
+        .string()
+        .min(6, t('confirmPassword.min'))
+        .max(16, t('confirmPassword.max')),
+      agreement: z.boolean().refine((val) => val === true, {
+        message: t('agreement'),
+      }),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('matchPassword'),
+      path: ['confirmPassword'],
+    });
 
   return schema;
 };
@@ -59,7 +71,7 @@ const SignUpForm = () => {
     handleSubmit,
   } = useForm<FormData>({
     resolver: zodResolver(FunctionSchema()),
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const [passwordType, setPasswordType] = useState<string>('password');
@@ -74,8 +86,9 @@ const SignUpForm = () => {
         },
         body: JSON.stringify({
           email: data.email,
+          username: data.username,
           password: data.password,
-          history: []
+          history: [],
         }),
       });
 
@@ -90,6 +103,7 @@ const SignUpForm = () => {
 
       const res = await signIn('credentials', {
         email: data.email,
+        //username: data.username,
         password: data.password,
         redirect: false,
       });
@@ -130,6 +144,21 @@ const SignUpForm = () => {
           )}
         </div>
         <div className="form-group">
+          <label className="group-label" htmlFor="username">
+            {t('username')}
+          </label>
+          <MyInput
+            type="text"
+            id="username"
+            autoComplete="username"
+            placeholder={t('placeholders.username')}
+            {...register('username')}
+          />
+          {errors.username && (
+            <span className="error-message">{errors.username?.message}</span>
+          )}
+        </div>
+        <div className="form-group">
           <div className="pass-container">
             <label className="group-label" htmlFor="password">
               {t('password')}
@@ -147,6 +176,25 @@ const SignUpForm = () => {
           />
           {errors.password && (
             <span className="error-message">{errors.password.message}</span>
+          )}
+        </div>
+        <div className="form-group">
+          <div className="pass-container">
+            <label className="group-label" htmlFor="confirmPassword">
+              {t('confirmPassword')}
+            </label>
+          </div>
+          <MyInput
+            type={passwordType}
+            id="confirmPassword"
+            autoComplete="confirmPassword"
+            placeholder={t('placeholders.password')}
+            {...register('confirmPassword')}
+          />
+          {errors.confirmPassword && (
+            <span className="error-message">
+              {errors.confirmPassword?.message}
+            </span>
           )}
         </div>
         <div className="agreement-container">
