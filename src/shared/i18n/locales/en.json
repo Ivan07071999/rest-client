@@ -56,5 +56,21 @@
       "signin": "Sign in with Google",
       "signUp": "Sign up with Google"
     }
+  },
+  "ProfilePage": {
+    "head": "Welcome Back",
+    "tabs": {
+      "client": "REST Client",
+      "history": "History",
+      "variables": "Variables"
+    }
+  },
+  "Response": {
+    "status": "Status",
+    "body": "Body"
+  },
+  "RestClientPage": {
+    "head": "REST Client",
+    "description": "Test and debug your APIs"
   }
 }

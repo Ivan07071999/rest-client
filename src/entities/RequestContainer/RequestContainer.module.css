@@ -1,0 +1,7 @@
+.request-wrapper {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid white;
+}

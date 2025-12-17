@@ -1,0 +1,17 @@
+.tab-list-container {
+  width: fit-content;
+  display: flex;
+  border-bottom: 1px solid white;
+
+}
+
+.button {
+  border: none;
+  padding: 0.5rem;
+  transition: 0.3s ease;
+}
+
+.button.active {
+  background-color: transparent;
+  color: white;
+}

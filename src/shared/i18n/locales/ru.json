@@ -53,8 +53,24 @@
       "matchPassword": "Пароли не совпадают"
     },
     "GoogleButton": {
-    "signin": "Войти с помощью Google",
-    "signUp": "Зарегистрироваться с помощью Google"
-  }
+      "signin": "Войти с помощью Google",
+      "signUp": "Зарегистрироваться с помощью Google"
+    }
+  },
+  "ProfilePage": {
+    "head": "Добро пожаловать",
+    "tabs": {
+      "client": "REST-клиент",
+      "history": "История",
+      "variables": "Переменные"
+    }
+  },
+  "Response": {
+    "status": "Статус",
+    "body": "Тело"
+  },
+  "RestClientPage": {
+    "head": "REST клиент",
+    "description": "Тестируйте и отлаживайте свои API"
   }
 }
