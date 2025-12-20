@@ -1,0 +1,49 @@
+.response-container {
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.response-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.response {
+  width: 400px;
+  height: 100%;
+  background: #0f1318;
+  border: 1px solid var(--input-line);
+  border-radius: 12px;
+  overflow: auto;
+  padding: 12px;
+  min-height: 360px;
+  font-family: ui-monospace,"JetBrains Mono",monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e3e7ee;
+}
+
+.resp-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 12px;
+  background: rgba(47,191,113,.16);
+  color: var(--success);
+  border: 1px solid rgba(47,191,113,.35);
+}

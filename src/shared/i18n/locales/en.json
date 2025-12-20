@@ -66,11 +66,24 @@
     }
   },
   "Response": {
-    "status": "Status",
-    "body": "Body"
+    "head": "Response"
   },
   "RestClientPage": {
     "head": "REST Client",
-    "description": "Test and debug your APIs"
-  }
+    "description": "Test and debug your APIs with REST client interface"
+  },
+  "sendButton": "Send",
+  "RequestHeaders": {
+    "head": "Request headers",
+    "headerInputPlaceholder": "Header",
+    "valueInputPlaceholder": "Value"
+  },
+  "tabs": {
+    "headers": "Headers",
+    "body": "Body",
+    "codeSnippet": "Code snippet"
+  },
+  "requestBody": "Request body",
+  "snippetCode": "Code Snippet",
+  "response": "Response"
 }

@@ -1,6 +1,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --bg:#0d0f12;
+  --card:#14171c;
+  --card-2:#111418;
+  --line:#232a33;
+  --text:#e9eef4;
+  --muted:#9aa8b4;
+  --input:#0f1318;
+  --input-line:#2a343f;
+  --accent:#7C4DFF;
+  --success:#2fbf71;
+  --error:#ff5d5d;
+  --radius:12px;
+  --radius-pill:9999px;
 }
 
 @media (prefers-color-scheme: dark) {

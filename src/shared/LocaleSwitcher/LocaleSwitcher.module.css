@@ -4,6 +4,8 @@
   align-items: center;
   font-size: 1rem;
   gap: 10px;
+  font-size: 14px;
+  color: var(--text);
 }
 
 .select {
@@ -11,6 +13,8 @@
   border-radius: 4px;
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--text);
+  background: var(--card-2);
   cursor: pointer;
 }
 

@@ -1,16 +1,38 @@
 .header-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-around;
   gap: 10px;
+  background:#11161c;
+  border: 1px solid var(--input-line);
+  border-radius: 10px;
+  padding: 6px;
 }
 
 .select-button {
-  border: 1px solid whitesmoke;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--card2);
+}
+
+.input {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--input-line);
+  background: var(--input);
+  color: var(--text);
+  padding: 0 10px;
+  outline: none;
+  font-family: ui-monospace,"JetBrains Mono",monospace;
+  &:focus {
+    border-color: var(--accent);
+    box-shadow:0 0 0 2px rgba(124,77,255,.2)
+  }
 }
 
 .delete-button {
@@ -24,6 +46,6 @@
   cursor: pointer;
   transition: 0.1s ease;
   &:hover {
-    background: #171717;
+    background: var(--muted);
   }
 }

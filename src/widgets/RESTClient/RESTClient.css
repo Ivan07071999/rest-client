@@ -1,0 +1,37 @@
+.rest-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.rest-container {
+  display: flex;
+  gap: 2rem;
+}
+
+.request-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rest-head-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4rem;
+  gap: 1rem;
+}
+
+.rest-subhead {
+  text-align: center;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:.2px;
+  text-align:center;
+}
+
+.rest-description {
+  text-align: center;
+  color: #9aa8b4;
+  margin-bottom:28px;
+}

@@ -66,11 +66,24 @@
     }
   },
   "Response": {
-    "status": "Статус",
-    "body": "Тело"
+    "head": "Ответ"
   },
   "RestClientPage": {
     "head": "REST клиент",
-    "description": "Тестируйте и отлаживайте свои API"
-  }
+    "description": "Тестируйте и отлаживайте свои API с помощью REST-клиентского интерфейса"
+  },
+  "sendButton": "Отправить",
+  "RequestHeaders": {
+    "head": "Заголовки запросов",
+    "headerInputPlaceholder": "Заголовок",
+    "valueInputPlaceholder": "Значение"
+  },
+  "tabs": {
+    "headers": "Заголовки",
+    "body": "Тело",
+    "codeSnippet": "Фрагмент кода"
+  },
+  "requestBody": "Тело запроса",
+  "snippetCode": "Фрагмент кода",
+  "response": "Ответ"
 }

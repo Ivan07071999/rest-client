@@ -20,7 +20,7 @@ export default function LocaleSwitcher() {
 
   return (
     <div className={styles['switch-lang-container']}>
-      <span>{t('Header.switcher')}</span>
+      <span >{t('Header.switcher')}</span>
       <select
         className={styles.select}
         name="select"
@@ -28,10 +28,10 @@ export default function LocaleSwitcher() {
         onChange={handleLocaleChange}
       >
         <option className={styles.option} value="en">
-          English
+          EN
         </option>
         <option className={styles.option} value="ru">
-          Русский
+          RU
         </option>
       </select>
     </div>

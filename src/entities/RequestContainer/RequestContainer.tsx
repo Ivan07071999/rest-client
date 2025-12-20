@@ -1,3 +1,5 @@
+'use client';
+
 import HeaderItem from '../HeaderItem/HeaderItem';
 import styles from './RequestContainer.module.css';
 

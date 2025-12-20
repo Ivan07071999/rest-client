@@ -1,17 +1,20 @@
 .tab-list-container {
   width: fit-content;
   display: flex;
-  border-bottom: 1px solid white;
-
 }
 
 .button {
-  border: none;
-  padding: 0.5rem;
-  transition: 0.3s ease;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: transparent;
+  user-select: none;
 }
 
 .button.active {
-  background-color: transparent;
-  color: white;
+  color: var(--text);
+  background:#182028;
+  border-color: var(--input-line);
 }

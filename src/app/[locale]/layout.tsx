@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { Header } from '@/shared/ui/Header';
 import Footer from '@/shared/ui/Footer/Footer';
+import { setupStore } from '@/shared/store/store';
+
+const store = setupStore();
 
 export default async function LocaleLayout({
   children,

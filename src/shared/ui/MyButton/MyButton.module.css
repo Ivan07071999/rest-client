@@ -3,14 +3,14 @@
   justify-content: center;
   align-items: center;
   padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  background: #056bfae0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: #cde9d8;
+  font-weight: 700;
   cursor: pointer;
-  box-sizing: content-box;
   transition: 0.3s ease;
-}
-
-.custom-button:hover {
-  background: #056DFA;
+  &:hover {
+    background-color: var(--card2);
+  }
 }

@@ -1,0 +1,48 @@
+.body-head-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.head {
+  font-weight: 700;
+  margin: 10px 4px 12px;
+  font-size: 14px;
+}
+
+.buttons-container {
+  display: flex;
+  gap: 8px;
+}
+
+.select {
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  font-weight: 700;
+
+  background: var(--card-2);
+  cursor: pointer;
+  transition: 0.3s ease;
+  &:hover {
+    background-color: var(--card-2);
+  }
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+  &:hover {
+    background-color: var(--card-2);
+  }
+}
