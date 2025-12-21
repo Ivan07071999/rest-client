@@ -10,3 +10,21 @@
   overflow: auto;
   gap: 10px;
 }
+
+.codeBlock {
+  background-color: transparent !important;
+  border-radius: 8px;
+}
+
+.codeBlock::-webkit-scrollbar {
+  width: 7px; 
+  height: 7px;
+}
+
+.codeBlock::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 16px;
+}
+.codeBlock::-webkit-scrollbar-corner {
+  background: transparent;
+}

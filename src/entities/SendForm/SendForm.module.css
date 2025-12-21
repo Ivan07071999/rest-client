@@ -12,19 +12,20 @@
 }
 
 .method-button {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:8px 12px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:var(--card-2);
-  color:#cde9d8;
-  font-weight:700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 5px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+  box-sizing: border-box;
   transition: 0.3s ease;
   &:hover {
-    background-color: white;
-    color: black;
+    background-color: var(--card);
   }
 }
 

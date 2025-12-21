@@ -18,7 +18,8 @@
 
 .response {
   width: 400px;
-  height: 100%;
+  height: 376px;
+  display: flex;
   background: #0f1318;
   border: 1px solid var(--input-line);
   border-radius: 12px;
@@ -28,6 +29,7 @@
   font-family: ui-monospace,"JetBrains Mono",monospace;
   font-size: 13px;
   line-height: 1.5;
+  overflow: auto;
   color: #e3e7ee;
 }
 
@@ -46,4 +48,24 @@
   background: rgba(47,191,113,.16);
   color: var(--success);
   border: 1px solid rgba(47,191,113,.35);
+}
+
+.codeBlock {
+  background-color: transparent !important;
+  border-radius: 8px;
+  flex-grow: 1; 
+}
+
+.codeBlock::-webkit-scrollbar {
+  width: 7px; 
+  height: 7px;
+}
+
+.codeBlock::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 16px;
+}
+
+.codeBlock::-webkit-scrollbar-corner {
+  background: transparent;
 }

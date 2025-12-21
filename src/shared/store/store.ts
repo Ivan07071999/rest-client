@@ -1,15 +1,23 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { getAPI } from "../services/getData";
 import itemsSlice from './reducers/headerItemsSlice';
 import containerSlice from './reducers/containerSwitcher';
+import requestSlice from './reducers/requestSlice';
+import responseSlice from './reducers/responseSlice';
 
 const rootReducer = combineReducers({
   itemsSlice,
-  containerSlice
+  containerSlice,
+  requestSlice,
+  responseSlice,
+  [getAPI.reducerPath]: getAPI.reducer
 });
 
 export const setupStore = () => {
   return configureStore({
-    reducer: rootReducer
+    reducer: rootReducer,
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware().concat(getAPI.middleware)
   });
 };
 
