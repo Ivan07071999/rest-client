@@ -15,7 +15,7 @@ export const myCustomTheme = {
     borderRadius: '8px',
     fontSize: '14px',
     overflow: 'auto',
-    height: '100%'
+    height: '100%',
   },
   linenumber: {
     color: '#8b949e',
@@ -29,15 +29,21 @@ export const myCustomTheme = {
 };
 
 const SnippetContainer = () => {
-  const [snippet, setSnippet] = useState<string>('загрузка');
-  const { inputValue, currentMethod } = useAppSelector(
+  const [snippet, setSnippet] = useState<string>('Loading');
+  const { inputValue, currentMethod, currentSnippet, body } = useAppSelector(
     (state) => state.requestSlice
   );
 
   useEffect(() => {
     const loadSnippet = async () => {
       try {
-        const result = await getSnippet(inputValue, currentMethod);
+        const result = await getSnippet(
+          inputValue,
+          currentMethod,
+          currentSnippet.language,
+          currentSnippet.method,
+          body
+        );
         setSnippet(result);
       } catch (error) {
         if (error instanceof Error) {
@@ -47,7 +53,13 @@ const SnippetContainer = () => {
       }
     };
     loadSnippet();
-  }, [currentMethod, inputValue]);
+  }, [
+    body,
+    currentMethod,
+    currentSnippet.language,
+    currentSnippet.method,
+    inputValue,
+  ]);
 
   return (
     <div className={styles.container}>

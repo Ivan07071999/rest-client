@@ -10,3 +10,56 @@
   overflow: auto;
   gap: 10px;
 }
+
+.editor {
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+  background: transparent;
+  flex-grow: 1; 
+}
+
+.editor :global(.cm-content *) {
+  color: #cccccc ; 
+}
+
+.editor :global(.cm-content) {
+  background-color: var(--card);
+}
+
+.editor :global(.cm-gutter) {
+  background-color: var(--card);
+}
+
+.editor :global(.cm-activeLine) {
+  background-color: #2c313c; 
+}
+
+.editor :global(.cm-editor) {
+  height: 100%;
+}
+
+.editor :global(.cm-selectionBackground),
+.editor :global(::selection) {
+  background-color: #ff00ff !important
+}
+
+.editor :global(.cm-scroller::-webkit-scrollbar) {
+  width: 7px;
+  height: 7px;
+}
+
+.editor :global(.cm-scroller::-webkit-scrollbar-track) {
+  background: var(--card);
+}
+
+.editor :global(.cm-scroller::-webkit-scrollbar-thumb) {
+  background-color: var(--line);
+  border-radius: 5px;
+  border: 2px solid var(--line);
+}
+
+.editor :global(.cm-scroller::-webkit-scrollbar-corner) {
+  background-color: var(--card);
+}
+

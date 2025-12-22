@@ -3,10 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
-import { requestSlice } from '@/shared/store/reducers/requestSlice';
-import {
-  useLazyFetchByUrlQuery
-} from '@/shared/services/getData';
+import { ApiError, requestSlice } from '@/shared/store/reducers/requestSlice';
+import { useLazyFetchByUrlQuery } from '@/shared/services/getData';
+import { useDeleteResourceMutation } from '@/shared/services/deleteData';
 import styles from './SendForm.module.css';
 
 const SendForm = () => {
@@ -18,18 +17,41 @@ const SendForm = () => {
     (state) => state.requestSlice
   );
   const dispatch = useAppDispatch();
-  const { selectMethod, changeInputValue } = requestSlice.actions;
+  const { selectMethod, changeInputValue, setApiState } = requestSlice.actions;
 
   const handleMethodChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     dispatch(selectMethod(event.target.value));
   };
 
   const [fetchData] = useLazyFetchByUrlQuery();
+  const [deleteResource] = useDeleteResourceMutation();
 
-  const handleFetchClick = () => {
+  const handleFetchClick = async (): Promise<void> => {
     if (!value) return;
-    fetchData(value);
     dispatch(changeInputValue(value));
+
+    try {
+      let result: unknown;
+      if (currentMethod === 'GET') {
+        console.log('GET');
+        result = await fetchData(value).unwrap();
+      } else if (currentMethod === 'DELETE') {
+        console.log('DELETE');
+        await deleteResource(value).unwrap();
+      } else if (currentMethod === 'POST') {
+        console.log('POST');
+
+      } else {
+        console.log('ТЕКУЩИЙ МЕТОД', currentMethod, 'НЕ РЕАЛИЗОВАН');
+        return;
+      }
+      console.log('RESULT', result);
+      dispatch(
+        setApiState({ apiIsLoading: false, apiIsError: false, apiData: result })
+      );
+    } catch (err) {
+      console.error('FAILED FETCH');
+    }
   };
 
   return (

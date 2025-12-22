@@ -4,7 +4,7 @@ export const getAPI = createApi({
   reducerPath: 'getAPI',
   baseQuery: fetchBaseQuery({ baseUrl: '' }),
   endpoints: (builder) => ({
-    fetchByUrl: builder.query({
+    fetchByUrl: builder.query<unknown, string>({
       query: (url) => ({ url }),
     })
   })
