@@ -85,5 +85,6 @@
   },
   "requestBody": "Тело запроса",
   "snippetCode": "Фрагмент кода",
-  "response": "Ответ"
+  "response": "Ответ",
+  "errorJSON": "Недопустимый ввод JSON"
 }

@@ -1,9 +1,14 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { IItem } from './types/headerItems';
 
+export type Headers = {
+  key: string;
+  value: string;
+};
 interface ItemsState {
   items: IItem[];
   error: string;
+  headers: Headers[];
 }
 
 const initialState: ItemsState = {
@@ -11,40 +16,23 @@ const initialState: ItemsState = {
     {
       id: 0,
       selected: true,
-      firstInput: {
-        value: 'Custom Header',
-        placeholder: 'header',
-      },
-      secondInput: {
-        value: 'sample-value',
-        placeholder: 'value',
-      },
+      firstInput: 'Custom Header',
+      secondInput: 'sample-value',
     },
     {
       id: 1,
       selected: false,
-      firstInput: {
-        value: '',
-        placeholder: 'header',
-      },
-      secondInput: {
-        value: '',
-        placeholder: 'value',
-      },
+      firstInput: '',
+      secondInput: '',
     },
     {
       id: 2,
       selected: false,
-      firstInput: {
-        value: '',
-        placeholder: 'header',
-      },
-      secondInput: {
-        value: '',
-        placeholder: 'value',
-      },
+      firstInput: '',
+      secondInput: '',
     },
   ],
+  headers: [{ key: '', value: '' }],
   error: '',
 };
 
@@ -68,14 +56,16 @@ export const headerItemsSlice = createSlice({
       state,
       action: PayloadAction<{ value: string; index: number }>
     ) {
-      state.items[action.payload.index].firstInput.value = action.payload.value;
+      state.items[action.payload.index].firstInput = action.payload.value;
     },
     changeSecondInputValue(
       state,
       action: PayloadAction<{ value: string; index: number }>
     ) {
-      state.items[action.payload.index].secondInput.value =
-        action.payload.value;
+      state.items[action.payload.index].secondInput = action.payload.value;
+    },
+    setHeaders(state, action: PayloadAction<Headers[]>) {
+      state.headers = action.payload;
     },
   },
 });

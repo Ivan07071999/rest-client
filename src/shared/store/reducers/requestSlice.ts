@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-interface ISnippet {
+export interface ISnippet {
   methodName: string;
   language: string;
   method: string;
@@ -10,7 +10,7 @@ export interface ApiError {
   data?: unknown;
   message?: string;
 }
-interface IRequestState {
+export interface IRequestState {
   methods: string[];
   currentMethod: string;
   inputValue: string;
@@ -20,7 +20,7 @@ interface IRequestState {
   apiError: ApiError | null;
   body: string;
   bodyType: string;
-  errorJSON: string;
+  isJSON: boolean;
   snippets: ISnippet[];
   currentSnippet: ISnippet;
 }
@@ -35,7 +35,7 @@ const initialState: IRequestState = {
   apiError: null,
   body: '',
   bodyType: 'JSON',
-  errorJSON: '',
+  isJSON: true,
   snippets: [
     {
       methodName: 'CURL',
@@ -61,7 +61,7 @@ const initialState: IRequestState = {
   currentSnippet: {
     methodName: 'CURL',
     language: 'curl',
-    method: 'default',
+    method: 'cURL',
   },
 };
 
@@ -92,10 +92,10 @@ export const requestSlice = createSlice({
       state.bodyType = action.payload;
     },
     setErrorJSON(state, action: PayloadAction<string>) {
-      if (action.payload !== 'JSON') {
-        state.errorJSON = 'Invalid JSON Input';
+      if (action.payload !== 'JSON' && state.bodyType !== "TEXT") {
+        state.isJSON = true;
       } else {
-        state.errorJSON = '';
+        state.isJSON = false;
       }
     },
   },

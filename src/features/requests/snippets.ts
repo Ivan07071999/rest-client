@@ -1,12 +1,13 @@
 import CodeGenerator from 'postman-code-generators';
-import sdk, { RequestDefinition } from 'postman-collection';
+import sdk, { HeaderDefinition, RequestDefinition } from 'postman-collection';
 
 export function getSnippet(
   currUrl: string,
   currMethod: string,
   currLang: string,
   currReqMeth: string,
-  bodyContent: object | string | null = null
+  bodyContent: object | string | null = null,
+  headers: HeaderDefinition[]
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     let body;
@@ -37,7 +38,7 @@ export function getSnippet(
     const requestOptions: RequestDefinition = {
       url: currUrl,
       method: currMethod,
-      header: [{ key: 'Authorization', value: 'Bearer {{token}}' }],
+      header: headers,
       body,
     };
 

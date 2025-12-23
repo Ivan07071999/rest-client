@@ -29,10 +29,12 @@ export const myCustomTheme = {
 };
 
 const SnippetContainer = () => {
-  const [snippet, setSnippet] = useState<string>('Loading');
   const { inputValue, currentMethod, currentSnippet, body } = useAppSelector(
     (state) => state.requestSlice
   );
+  const { headers } = useAppSelector((state) => state.itemsSlice);
+
+  const [snippet, setSnippet] = useState<string>('');
 
   useEffect(() => {
     const loadSnippet = async () => {
@@ -42,7 +44,8 @@ const SnippetContainer = () => {
           currentMethod,
           currentSnippet.language,
           currentSnippet.method,
-          body
+          body,
+          headers
         );
         setSnippet(result);
       } catch (error) {
@@ -58,6 +61,7 @@ const SnippetContainer = () => {
     currentMethod,
     currentSnippet.language,
     currentSnippet.method,
+    headers,
     inputValue,
   ]);
 

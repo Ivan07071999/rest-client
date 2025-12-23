@@ -14,11 +14,12 @@ const BodyContainer = () => {
   const { body, bodyType } = useAppSelector((state) => state.requestSlice);
 
   const handleSetBody = (value: string) => {
+    if (value === '') return;
+
     if (isValidJsonString(value) && bodyType === 'JSON') {
-      console.log('JSON');
       dispatch(setErrorJSON('JSON'));
     } else {
-      console.log(" NOT JSON");
+      dispatch(setErrorJSON("TEXT"));
     }
     dispatch(setBody(value));
   };

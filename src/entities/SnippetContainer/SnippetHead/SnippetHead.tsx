@@ -9,7 +9,9 @@ import styles from './Snippet.module.css';
 
 const SnippetHead = () => {
   const t = useTranslations();
-  const { snippets } = useAppSelector((state) => state.requestSlice);
+  const { snippets, currentSnippet } = useAppSelector(
+    (state) => state.requestSlice
+  );
   const { setSnippet } = requestSlice.actions;
   const dispatch = useAppDispatch();
 
@@ -34,6 +36,7 @@ const SnippetHead = () => {
           className={styles.select}
           name="selectType"
           onChange={handleSnippetChange}
+          value={currentSnippet.methodName}
         >
           {snippets.map((snippet) => (
             <option key={snippet.methodName} value={snippet.methodName}>

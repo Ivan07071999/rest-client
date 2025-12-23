@@ -85,5 +85,6 @@
   },
   "requestBody": "Request body",
   "snippetCode": "Code Snippet",
-  "response": "Response"
+  "response": "Response",
+  "errorJSON": "Invalid JSON Input"
 }

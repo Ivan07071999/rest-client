@@ -10,7 +10,9 @@ import styles from './BodyRequest.module.css';
 const BodyRequest = () => {
   const t = useTranslations();
   const dispatch = useAppDispatch();
-  const { errorJSON } = useAppSelector((state) => state.requestSlice);
+  const { bodyType, isJSON, body } = useAppSelector(
+    (state) => state.requestSlice
+  );
   const { setBodyType } = requestSlice.actions;
 
   const handleBodyTypeChange = (
@@ -23,11 +25,18 @@ const BodyRequest = () => {
     <div className={styles['body-head-wrapper']}>
       <h2 className={styles.head}>{t('requestBody')}</h2>
       <div className={styles['buttons-container']}>
-        <span>{errorJSON}</span>
+        <span className={styles['error-json']}>
+          {bodyType === 'JSON' && isJSON && body && t('errorJSON')}
+        </span>
         <button className={styles.button}>
           <Image src={img} alt="star" />
         </button>
-        <select className={styles.select} name="selectType" onChange={handleBodyTypeChange}>
+        <select
+          className={styles.select}
+          name="selectType"
+          onChange={handleBodyTypeChange}
+          value={bodyType}
+        >
           <option value="JSON">JSON</option>
           <option value="TEXT">TEXT</option>
         </select>
