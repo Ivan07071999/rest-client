@@ -3,9 +3,12 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
-import { ApiError, requestSlice } from '@/shared/store/reducers/requestSlice';
+import { requestSlice } from '@/shared/store/reducers/requestSlice';
 import { useLazyFetchByUrlQuery } from '@/shared/services/getData';
 import { useDeleteResourceMutation } from '@/shared/services/deleteData';
+import { useDynamicPostMutation } from '@/shared/services/postAPI';
+import { useDynamicPutMutation } from '@/shared/services/putData';
+import { useDynamicPatchMutation } from '@/shared/services/patchData';
 import styles from './SendForm.module.css';
 
 const SendForm = () => {
@@ -13,9 +16,10 @@ const SendForm = () => {
   const [value, setValue] = useState(
     'https://jsonplaceholder.typicode.com/posts/1'
   );
-  const { methods, currentMethod } = useAppSelector(
+  const { methods, currentMethod, body } = useAppSelector(
     (state) => state.requestSlice
   );
+  const { headers } = useAppSelector((state) => state.itemsSlice);
   const dispatch = useAppDispatch();
   const { selectMethod, changeInputValue, setApiState } = requestSlice.actions;
 
@@ -25,6 +29,9 @@ const SendForm = () => {
 
   const [fetchData] = useLazyFetchByUrlQuery();
   const [deleteResource] = useDeleteResourceMutation();
+  const [postData] = useDynamicPostMutation();
+  const [putData] = useDynamicPutMutation();
+  const [patchData] = useDynamicPatchMutation();
 
   const handleFetchClick = async (): Promise<void> => {
     if (!value) return;
@@ -32,15 +39,27 @@ const SendForm = () => {
 
     try {
       let result: unknown;
+      const params = {
+        url: value,
+        headers: headers,
+        body: body,
+      };
+
       if (currentMethod === 'GET') {
         console.log('GET');
         result = await fetchData(value).unwrap();
       } else if (currentMethod === 'DELETE') {
         console.log('DELETE');
-        await deleteResource(value).unwrap();
+        result = await deleteResource(value).unwrap();
       } else if (currentMethod === 'POST') {
         console.log('POST');
-
+        result = await postData(params).unwrap();
+      } else if (currentMethod === 'PUT') {
+        console.log('PUT');
+        result = (await putData(params)).data.unwrap();
+      } else if (currentMethod === 'PATCH') {
+        console.log('PATCH');
+        result = await patchData(params).unwrap();
       } else {
         console.log('ТЕКУЩИЙ МЕТОД', currentMethod, 'НЕ РЕАЛИЗОВАН');
         return;
@@ -51,6 +70,9 @@ const SendForm = () => {
       );
     } catch (err) {
       console.error('FAILED FETCH');
+      if (err instanceof Error) {
+        throw new Error('FAILED FETCH');
+      }
     }
   };
 

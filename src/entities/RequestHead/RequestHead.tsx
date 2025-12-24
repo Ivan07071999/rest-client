@@ -13,21 +13,13 @@ const RequestHead = () => {
   const dispatch = useAppDispatch();
 
   const handleAddItem = () => {
-    console.log('add');
-
     const lastId = (items.at(-1)?.id ?? 0) + 1;
 
     const newItem: IItem = {
       id: lastId,
       selected: false,
-      firstInput: {
-        value: '',
-        placeholder: 'header',
-      },
-      secondInput: {
-        value: '',
-        placeholder: 'value',
-      },
+      firstInput: '',
+      secondInput: '',
     };
 
     dispatch(addItem(newItem));
