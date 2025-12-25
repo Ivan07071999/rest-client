@@ -23,6 +23,7 @@ export interface IRequestState {
   isJSON: boolean;
   snippets: ISnippet[];
   currentSnippet: ISnippet;
+  responseStatus: number | string;
 }
 
 const initialState: IRequestState = {
@@ -63,6 +64,7 @@ const initialState: IRequestState = {
     language: 'curl',
     method: 'cURL',
   },
+  responseStatus: 200,
 };
 
 export const requestSlice = createSlice({
@@ -97,6 +99,9 @@ export const requestSlice = createSlice({
       } else {
         state.isJSON = false;
       }
+    },
+    setResponseStatus(state, action: PayloadAction<number | string>) {
+      state.responseStatus = action.payload;
     },
   },
 });

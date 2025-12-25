@@ -1,0 +1,32 @@
+.badge {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.status-1 { 
+  background-color: #60A5FA; 
+  border-color: #1D4ED8; 
+}
+
+.status-2 { 
+  background-color: rgba(47,191,113,.16); 
+  border-color: rgba(47,191,113,.35); 
+}
+
+.status-3 { 
+  background-color: #F59E0B; 
+  border-color: #92400E; 
+}
+
+.status-4 { 
+  background-color: #F97316; 
+  border-color: #9A3412; 
+}
+
+.status-5 { 
+  background-color: #EF4444; 
+  border-color: #991B1B; 
+}

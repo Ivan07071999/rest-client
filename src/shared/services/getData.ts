@@ -1,13 +1,14 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQueryWithStatus } from '@/features/requests/baseQuery';
 
 export const getAPI = createApi({
   reducerPath: 'getAPI',
-  baseQuery: fetchBaseQuery({ baseUrl: '' }),
+  baseQuery: baseQueryWithStatus,
   endpoints: (builder) => ({
     fetchByUrl: builder.query<unknown, string>({
       query: (url) => ({ url }),
-    })
-  })
+    }),
+  }),
 });
 
 export const { useFetchByUrlQuery, useLazyFetchByUrlQuery } = getAPI;

@@ -1,8 +1,9 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQueryWithStatus } from '@/features/requests/baseQuery';
 
 export const deleteAPI = createApi({
   reducerPath: 'deleteAPI',
-  baseQuery: fetchBaseQuery({ baseUrl: '' }),
+  baseQuery: baseQueryWithStatus,
   endpoints: (builder) => ({
     deleteResource: builder.mutation<void, string>({
       query: (urlPath) => ({

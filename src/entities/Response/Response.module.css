@@ -20,17 +20,17 @@
   width: 400px;
   height: 376px;
   display: flex;
+  justify-content: center;
   background: #0f1318;
   border: 1px solid var(--input-line);
   border-radius: 12px;
   overflow: auto;
-  padding: 12px;
   min-height: 360px;
-  font-family: ui-monospace,"JetBrains Mono",monospace;
-  font-size: 13px;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 14px;
   line-height: 1.5;
   overflow: auto;
-  color: #e3e7ee;
+  color: var(--text);
 }
 
 .resp-head{
@@ -40,14 +40,9 @@
   font-size: 1rem;
 }
 
-.badge {
-  padding: 6px 10px;
-  border-radius: var(--radius-pill);
-  font-weight: 700;
-  font-size: 12px;
-  background: rgba(47,191,113,.16);
-  color: var(--success);
-  border: 1px solid rgba(47,191,113,.35);
+.not-send {
+  margin-top: 40%;
+
 }
 
 .codeBlock {

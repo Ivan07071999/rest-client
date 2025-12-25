@@ -1,9 +1,10 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQueryWithStatus } from '@/features/requests/baseQuery';
 import type { Headers } from '../store/reducers/headerItemsSlice';
 
 export const patchApi = createApi({
   reducerPath: 'patchApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '' }),
+  baseQuery: baseQueryWithStatus,
   endpoints: (builder) => ({
     dynamicPatch: builder.mutation({
       query: ({ url, body, headers }) => {

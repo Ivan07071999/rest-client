@@ -1,9 +1,10 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQueryWithStatus } from '@/features/requests/baseQuery';
 import type { Headers } from '../store/reducers/headerItemsSlice';
 
 export const postApi = createApi({
   reducerPath: 'postApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '' }),
+  baseQuery: baseQueryWithStatus,
   endpoints: (builder) => ({
     dynamicPost: builder.mutation({
       query: ({ url, body, headers }) => {
@@ -19,7 +20,7 @@ export const postApi = createApi({
 
         return {
           url: url,
-          method: 'PUT',
+          method: 'POST',
           body: body,
           headers: {
             'Content-Type': 'application/json',
