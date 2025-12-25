@@ -2,9 +2,10 @@
 
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { getSnippet } from '@/features/requests/snippets';
-import { useAppSelector } from '@/features/hooks/redux';
+import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
+import { requestSlice } from '@/shared/store/reducers/requestSlice';
 import styles from './SnipetContainer.module.css';
 
 export const myCustomTheme = {
@@ -29,12 +30,11 @@ export const myCustomTheme = {
 };
 
 const SnippetContainer = () => {
-  const { inputValue, currentMethod, currentSnippet, body } = useAppSelector(
-    (state) => state.requestSlice
-  );
+  const { inputValue, currentMethod, currentSnippet, body, snippet } =
+    useAppSelector((state) => state.requestSlice);
   const { headers } = useAppSelector((state) => state.itemsSlice);
-
-  const [snippet, setSnippet] = useState<string>('');
+  const { setSnippetInState } = requestSlice.actions;
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     const loadSnippet = async () => {
@@ -47,11 +47,10 @@ const SnippetContainer = () => {
           body,
           headers
         );
-        setSnippet(result);
+        dispatch(setSnippetInState(result));
       } catch (error) {
         if (error instanceof Error) {
-          console.error('Failed to load snippet', error.message);
-          setSnippet('Failed to load snippet');
+          setSnippetInState('Failed to load snippet');
         }
       }
     };
@@ -61,8 +60,11 @@ const SnippetContainer = () => {
     currentMethod,
     currentSnippet.language,
     currentSnippet.method,
+    dispatch,
     headers,
     inputValue,
+    setSnippetInState,
+    snippet,
   ]);
 
   return (

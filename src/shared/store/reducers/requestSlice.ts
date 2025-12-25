@@ -24,6 +24,7 @@ export interface IRequestState {
   snippets: ISnippet[];
   currentSnippet: ISnippet;
   responseStatus: number | string;
+  snippet: string;
 }
 
 const initialState: IRequestState = {
@@ -65,6 +66,7 @@ const initialState: IRequestState = {
     method: 'cURL',
   },
   responseStatus: 200,
+  snippet: '',
 };
 
 export const requestSlice = createSlice({
@@ -103,6 +105,9 @@ export const requestSlice = createSlice({
     setResponseStatus(state, action: PayloadAction<number | string>) {
       state.responseStatus = action.payload;
     },
+    setSnippetInState(state, action: PayloadAction<string>) {
+      state.snippet = action.payload;
+    }
   },
 });
 

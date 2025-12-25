@@ -9,7 +9,7 @@ import styles from './Snippet.module.css';
 
 const SnippetHead = () => {
   const t = useTranslations();
-  const { snippets, currentSnippet } = useAppSelector(
+  const { snippets, currentSnippet, snippet } = useAppSelector(
     (state) => state.requestSlice
   );
   const { setSnippet } = requestSlice.actions;
@@ -25,11 +25,15 @@ const SnippetHead = () => {
     }
   };
 
+  const handleCopySnippet = async () => {
+    await navigator.clipboard.writeText(snippet);
+  };
+
   return (
     <div className={styles.container}>
       <h2 className={styles.head}>{t('snippetCode')}</h2>
       <div className={styles['buttons-container']}>
-        <button className={styles.button}>
+        <button className={styles.button} onClick={handleCopySnippet}>
           <Image src={img} alt="copy" />
         </button>
         <select

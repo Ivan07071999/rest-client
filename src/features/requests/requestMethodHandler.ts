@@ -1,4 +1,3 @@
-import { FetchBaseQueryError, FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 import { useLazyFetchByUrlQuery } from '@/shared/services/getData';
 import { useDeleteResourceMutation } from '@/shared/services/deleteData';
 import { useDynamicPatchMutation } from '@/shared/services/patchData';

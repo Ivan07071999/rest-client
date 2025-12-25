@@ -1,21 +1,28 @@
 .rest-wrapper {
-  width: 1280px;
+  max-width: 1280px;
   display: flex;
   flex-direction: column;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 .rest-container {
-  display: flex;
+  /* display: flex;
   gap: 2rem;
-  margin: 0 auto;
+  margin: 0 auto; */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 550px), 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  align-items: start;
 }
 
 .request-container {
-  width: 550px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 1rem;
+  display: grid;
+  max-width: 550px;
+  width: 100%;
+  margin: 0 auto; 
+  gap: 1.4rem;
 }
 
 .rest-head-container {
@@ -37,4 +44,10 @@
   text-align: center;
   color: #9aa8b4;
   margin-bottom: 28px;
+}
+
+@media (min-width: 1280px) {
+  .rest-wrapper {
+    max-width: calc(550px * 2 + 16px + 32px);
+  }
 }
