@@ -16,6 +16,7 @@
   font-weight: 700;
   color: var(--text);
   background: var(--card-2);
+  padding: 6px;
   transition: 0.3s ease;
   cursor: pointer;
   &:hover {

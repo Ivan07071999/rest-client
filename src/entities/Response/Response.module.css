@@ -1,5 +1,5 @@
 .response-container {
-  width: fit-content;
+  width: 550px;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -17,7 +17,6 @@
 }
 
 .response {
-  width: 400px;
   height: 376px;
   display: flex;
   justify-content: center;

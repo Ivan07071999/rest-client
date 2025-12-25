@@ -1,12 +1,12 @@
 .container {
-  width: 478px;
+  width: 550px;
   height: 300px;
   display: flex;
   flex-direction: column;
   background: var(--card);
   border:1px solid var(--line);
   border-radius: 14px;
-  padding: 16px;
+  padding: 8px;
   overflow: auto;
   gap: 10px;
 }

@@ -6,7 +6,6 @@ import TabList from '@/entities/TabList/TabList';
 import Response from '@/entities/Response/Response';
 import './RESTClient.css';
 import Switcher from '@/entities/Switcher';
-import { getSnippet } from '@/features/requests/snippets';
 
 const RESTClient = () => {
 

@@ -1,24 +1,28 @@
 .request-wrapper {
-  width: 478px;
+  width: 550px;
   height: 300px;
   display: flex;
   flex-direction: column;
   background: var(--card);
-  border:1px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 16px;
   overflow: auto;
-  gap: 10px;
+  gap: 8px;
 }
 
 .request-wrapper::-webkit-scrollbar {
-  width: 5px; 
-  height: 5px;
+  width: 7px; 
+  height: 7px;
 }
 
 .request-wrapper::-webkit-scrollbar-thumb {
-  background: black;
+  background-color: var(--line);
   border-radius: 16px;
+}
+
+.request-wrapper::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
   

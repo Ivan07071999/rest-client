@@ -11,12 +11,22 @@ export const Header = () => {
   const t = useTranslations();
   return (
     <header className={styles.header}>
-      <div className={styles['logo-container']} >
-        <Image src={logo} alt={'logo'} width={40} height={40} loading="eager" />
-        <h2>{t('Header.title')}</h2>
+      <div className={styles['header-content']}>
+        <div className={styles['logo-container']}>
+          <Image
+            src={logo}
+            alt={'logo'}
+            width={40}
+            height={40}
+            loading="eager"
+          />
+          <h2>{t('Header.title')}</h2>
+        </div>
+        <div className={styles.links}>
+          <LocaleSwitcher />
+          <Navigation />
+        </div>
       </div>
-      <LocaleSwitcher />
-      <Navigation />
     </header>
   );
 };

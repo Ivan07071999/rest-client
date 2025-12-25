@@ -1,4 +1,5 @@
 .rest-wrapper {
+  width: 1280px;
   display: flex;
   flex-direction: column;
 }
@@ -6,9 +7,11 @@
 .rest-container {
   display: flex;
   gap: 2rem;
+  margin: 0 auto;
 }
 
 .request-container {
+  width: 550px;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -24,14 +27,14 @@
 
 .rest-subhead {
   text-align: center;
-  font-size:28px;
-  font-weight:800;
-  letter-spacing:.2px;
-  text-align:center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-align: center;
 }
 
 .rest-description {
   text-align: center;
   color: #9aa8b4;
-  margin-bottom:28px;
+  margin-bottom: 28px;
 }
