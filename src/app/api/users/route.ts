@@ -20,12 +20,13 @@ export async function POST(request: NextRequest) {
         email: email,
         password: hashedPassword,
         username: username,
-        history: [],
       },
     });
+
     return NextResponse.json(newUser, { status: 201 });
   } catch (err) {
     const error = err as { code: string };
+
     if (error.code === 'P2002') {
       return NextResponse.json(
         { error: 'Пользователь с таким email уже существует' },
@@ -33,9 +34,7 @@ export async function POST(request: NextRequest) {
       );
     }
     console.error('Ошибка при создании пользователя:', err);
-    return NextResponse.json(
-      { error: 'Внутренняя ошибка' },
-      { status: 500 }
-    );
+
+    return NextResponse.json({ error: 'Внутренняя ошибка' }, { status: 500 });
   }
 }

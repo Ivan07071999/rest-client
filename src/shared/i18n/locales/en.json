@@ -146,5 +146,12 @@
     "508": "Loop Detected",
     "510": "Not Extended",
     "511": "Network Authentication Required"
+  },
+  "HistoryPage": {
+    "head": "History",
+    "description": "Query history and performance metrics",
+    "table": {
+      "title": "Request history"
+    }
   }
 }

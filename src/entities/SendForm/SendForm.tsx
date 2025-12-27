@@ -60,6 +60,33 @@ const SendForm = () => {
         setResponseStatus(result.error.status || result.error.originalStatus)
       );
     }
+    const historyEntry = {
+      method: 'GET',
+      endpoint: '/api/example',
+      status: '200 OK',
+      duration: '120ms',
+      size: '2KB',
+      time: '2025-12-27T12:00:00Z',
+    };
+
+    try {
+      const response = await fetch('/api/history/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: 2,
+          historyEntry,
+        }),
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Ошибка добавления истории');
+      }
+      const result = await response.json();
+      console.log('История успешно добавлена:', result);
+    } catch (err) {
+      console.error('Ошибка:', err);
+    }
   };
 
   return (

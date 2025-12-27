@@ -88,7 +88,6 @@ const SignUpForm = () => {
           email: data.email,
           username: data.username,
           password: data.password,
-          history: [],
         }),
       });
 

@@ -12,8 +12,8 @@
   --accent:#7C4DFF;
   --success:#2fbf71;
   --error:#ff5d5d;
-  --radius:12px;
-  --radius-pill:9999px;
+  --radius: 12px;
+  --radius-pill: 9999px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,7 +49,7 @@ a {
 }
 
 section {
-  /* height: 100dvh; */
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;

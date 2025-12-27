@@ -1,0 +1,11 @@
+.container {
+  width: 1200px;
+}
+.table {
+  width: 100%;
+  border: 1px solid white;
+}
+
+.table-row {
+  width: 100%;
+}
