@@ -1,21 +1,16 @@
 import { Suspense } from 'react';
+import { getServerSession, Session } from 'next-auth';
 import Loader from '@/shared/ui/Loader/Loader';
 import History from '@/widgets/History/History';
-import { prisma } from '@/prisma-db';
+import { authConfig } from '@/shared/config/auth';
+import { getUserHistory } from '@/features/history/getUserHistory';
 
 const HistoryPage = async () => {
-  let data: any[] = [];
+  const session: Session | null = await getServerSession(authConfig);
+  console.log('history session', session);
+  if (!session) return <div>No history</div>;
 
-  try {
-    data = await prisma.history.findMany({
-      where: { userId: 2 },
-      orderBy: { time: 'desc' },
-    });
-
-    console.log('История пользователя:', data);
-  } catch (error) {
-    console.error('Ошибка получения истории', error);
-  }
+  const data = await getUserHistory(Number(session.user.id));
 
   return (
     <section>

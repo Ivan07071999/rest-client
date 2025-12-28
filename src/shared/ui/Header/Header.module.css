@@ -11,8 +11,8 @@
   z-index: 1000;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid white;
-  background: var(--bg, #0b0f14);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
   height: var(--header-h);
   padding: 0;
   width: 100%;
@@ -31,7 +31,6 @@
   min-height: var(--header-h);
 }
 
-/* группы */
 .logo-container,
 .links {
   display: flex;

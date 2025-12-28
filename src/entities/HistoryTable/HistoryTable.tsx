@@ -1,17 +1,25 @@
 'use client';
+
+import { historyEntryType } from '../SendForm/SendForm';
 import styles from './HIstoryTable.module.css';
 
-const HistoryTable = (data) => {
-  console.log('dataitem', data);
+const HistoryTable = ({ data }: {data: historyEntryType}) => {
 
   return (
-    <tr className={styles['table-row']}>
-      <td className={styles.method}>{data.data.method}</td>
-      <td className={styles.endpoint}>{data.data.endpoint}</td>
-      <td className={styles.status}>{data.data.status}</td>
-      <td className={styles.duration}>{data.data.duration}</td>
-      <td className={styles.size}>{data.data.size}</td>
-      <td className={styles.time}>{data.data.time}</td>
+    <tr className={styles.row}>
+      <td className={`${styles.cell} ${styles.method}`}>
+        <span className={styles.methodBadge}>{data.method}</span>
+      </td>
+      <td className={`${styles.cell} ${styles.endpoint}`}>{data.endpoint}</td>
+      <td className={`${styles.cell} ${styles.status}`}>
+        <span className={styles.statusPill}>
+          <span className={styles.dot} />
+          {data.status}
+        </span>
+      </td>
+      <td className={`${styles.cell} ${styles.duration}`}>{data.duration}</td>
+      <td className={`${styles.cell} ${styles.size}`}>{data.size}</td>
+      <td className={`${styles.cell} ${styles.time}`}>{data.time}</td>
     </tr>
   );
 };

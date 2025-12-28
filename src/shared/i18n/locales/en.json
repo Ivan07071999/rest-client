@@ -151,7 +151,13 @@
     "head": "History",
     "description": "Query history and performance metrics",
     "table": {
-      "title": "Request history"
+      "title": "Request history",
+      "method": "Method",
+      "endpoint": "Endpoint",
+      "status": "Status",
+      "duration": "Duration",
+      "size": "Size",
+      "time": "Time"
     }
   }
 }

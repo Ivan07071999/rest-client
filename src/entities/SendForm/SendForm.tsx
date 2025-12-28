@@ -7,6 +7,16 @@ import { requestSlice } from '@/shared/store/reducers/requestSlice';
 import { HandleRequestMethod } from '@/features/requests/requestMethodHandler';
 import styles from './SendForm.module.css';
 
+export type historyEntryType = {
+  id?: number | string;
+  method: string;
+  endpoint: string;
+  status: string | number;
+  duration: string | number;
+  size: string | number;
+  time: string | Date;
+};
+
 const SendForm = () => {
   const t = useTranslations();
   const [value, setValue] = useState(
@@ -60,14 +70,22 @@ const SendForm = () => {
         setResponseStatus(result.error.status || result.error.originalStatus)
       );
     }
-    const historyEntry = {
-      method: 'GET',
-      endpoint: '/api/example',
-      status: '200 OK',
-      duration: '120ms',
-      size: '2KB',
-      time: '2025-12-27T12:00:00Z',
+    const historyEntry: historyEntryType = {
+      method: currentMethod,
+      endpoint: value,
+      status: String(
+        result.data?.status ??
+          result.error?.status ??
+          result.error?.originalStatus ??
+          500
+      ),
+      duration: String(
+        result.fulfilledTimeStamp - result.startedTimeStamp || 3
+      ),
+      size: String(new TextEncoder().encode(result.data).length),
+      time: new Date(Date.now()).toLocaleString(),
     };
+    console.log('Entry', historyEntry);
 
     try {
       const response = await fetch('/api/history/add', {
