@@ -9,13 +9,15 @@ interface ItemsState {
   items: IItem[];
   error: string;
   headers: Headers[];
+  userId: number | null;
+
 }
 
 const initialState: ItemsState = {
   items: [
     {
       id: 0,
-      selected: true,
+      selected: false,
       firstInput: 'Custom Header',
       secondInput: 'sample-value',
     },
@@ -34,6 +36,7 @@ const initialState: ItemsState = {
   ],
   headers: [{ key: '', value: '' }],
   error: '',
+  userId: null
 };
 
 export const headerItemsSlice = createSlice({
@@ -67,6 +70,9 @@ export const headerItemsSlice = createSlice({
     setHeaders(state, action: PayloadAction<Headers[]>) {
       state.headers = action.payload;
     },
+    setUserId(state, action: PayloadAction<number>) {
+      state.userId = action.payload;
+    }
   },
 });
 

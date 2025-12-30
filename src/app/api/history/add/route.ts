@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       );
     }
     const updatedUser = await prisma.user.update({
-      where: { id: userId },
+      where: { id: Number(userId) },
       data: {
         history: {
           create: {
@@ -23,6 +23,9 @@ export async function POST(request: NextRequest) {
             duration: historyEntry.duration,
             size: historyEntry.size,
             time: historyEntry.time,
+            data: historyEntry.data,
+            body: historyEntry.body,
+            headers: historyEntry.headers,
           },
         },
       },

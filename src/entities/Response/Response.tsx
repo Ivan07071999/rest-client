@@ -13,6 +13,7 @@ const Response = () => {
   const { apiData, apiError, apiIsLoading, responseStatus } = useAppSelector(
     (state) => state.requestSlice
   );
+  console.log('new api data', apiData);
 
   return (
     <div className={styles['response-container']}>

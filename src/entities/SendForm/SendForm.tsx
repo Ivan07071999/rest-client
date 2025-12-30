@@ -5,7 +5,14 @@ import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
 import { requestSlice } from '@/shared/store/reducers/requestSlice';
 import { HandleRequestMethod } from '@/features/requests/requestMethodHandler';
+import { createHistoryEntry, saveHistoryToDataBase } from '@/features/requests/requestHelpers';
 import styles from './SendForm.module.css';
+
+export type HistoryBodyItem = Record<string, string>;
+export type HistoryHeaderItem = {
+  key: string;
+  value: string;
+};
 
 export type historyEntryType = {
   id?: number | string;
@@ -14,19 +21,28 @@ export type historyEntryType = {
   status: string | number;
   duration: string | number;
   size: string | number;
-  time: string | Date;
+  time: string;
+  body?: unknown | null;
+  headers?: HistoryHeaderItem[] | null;
+  data: unknown | null;
 };
+
+export interface ApiError extends Error {
+  status?: number;
+  response?: {
+    status?: number;
+    data?: unknown;
+  };
+}
 
 const SendForm = () => {
   const t = useTranslations();
-  const [value, setValue] = useState(
-    'https://jsonplaceholder.typicode.com/posts/1'
-  );
-  const { methods, currentMethod, body } = useAppSelector(
+  const [value, setValue] = useState<string>('');
+  const dispatch = useAppDispatch();
+  const { methods, currentMethod, body, inputValue } = useAppSelector(
     (state) => state.requestSlice
   );
-  const { headers } = useAppSelector((state) => state.itemsSlice);
-  const dispatch = useAppDispatch();
+  const { headers, userId } = useAppSelector((state) => state.itemsSlice);
   const { selectMethod, changeInputValue, setApiState, setResponseStatus } =
     requestSlice.actions;
 
@@ -34,18 +50,26 @@ const SendForm = () => {
     dispatch(selectMethod(event.target.value));
   };
 
+  const handleInputValue = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const inputValue = event.target.value;
+    setValue(inputValue);
+    dispatch(changeInputValue(inputValue));
+  };
+
   const { executeRequest } = HandleRequestMethod();
 
   const handleFetchClick = async (): Promise<void> => {
     if (!value) return;
-    dispatch(changeInputValue(value));
 
     const params = {
       url: value,
       headers: headers,
       body: body,
     };
+
     let result;
+    //let isError = false;
+    let finalStatus = 500;
 
     try {
       console.log('ЗАПУСК МЕТОДА:', currentMethod);
@@ -55,6 +79,8 @@ const SendForm = () => {
       console.log('Статус ответа:', result.data.status);
       console.log('Данные:', result.data.payload);
 
+      finalStatus = result.data.status;
+
       dispatch(
         setApiState({
           apiIsLoading: false,
@@ -62,53 +88,39 @@ const SendForm = () => {
           apiData: result.data.payload,
         })
       );
-      dispatch(setResponseStatus(result.data.status));
+      dispatch(setResponseStatus(finalStatus));
     } catch (err) {
-      // console.error('FAILED FETCH', err);
-      // console.error('Ошибка:', err);
+      //isError = true;
+      console.error('ОШИБКА ЗАПРОСА:', err);
+
+      const error = err as ApiError;
+
+      finalStatus = error.status || error.response?.status || 500;
+
+      dispatch(setResponseStatus(finalStatus));
+
       dispatch(
-        setResponseStatus(result.error.status || result.error.originalStatus)
+        setApiState({
+          apiIsLoading: false,
+          apiIsError: true,
+          apiError: {
+            status: finalStatus,
+            message: error.message || 'Unknown error',
+          },
+          apiData: null,
+        })
       );
     }
-    const historyEntry: historyEntryType = {
-      method: currentMethod,
-      endpoint: value,
-      status: String(
-        result.data?.status ??
-          result.error?.status ??
-          result.error?.originalStatus ??
-          500
-      ),
-      duration: String(
-        result.fulfilledTimeStamp - result.startedTimeStamp || 3
-      ),
-      size: String(new TextEncoder().encode(result.data).length),
-      time: new Date(Date.now()).toLocaleString(),
-    };
-    console.log('Entry', historyEntry);
+    const historyEntry = createHistoryEntry(
+      currentMethod, value, result, body, headers
+    );
 
-    try {
-      const response = await fetch('/api/history/add', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: 2,
-          historyEntry,
-        }),
-      });
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Ошибка добавления истории');
-      }
-      const result = await response.json();
-      console.log('История успешно добавлена:', result);
-    } catch (err) {
-      console.error('Ошибка:', err);
-    }
+    console.log('Отправляем в БД:', historyEntry);
+    if (userId) await saveHistoryToDataBase(historyEntry, userId);
   };
 
   return (
-    <form className={styles['send-form']}>
+    <form className={styles['send-form']} onSubmit={(e) => e.preventDefault()}>
       <select
         className={styles['method-button']}
         value={currentMethod}
@@ -124,8 +136,8 @@ const SendForm = () => {
       <input
         className={styles['send-input']}
         type="text"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
+        value={inputValue}
+        onChange={handleInputValue}
       />
       <button
         type="button"

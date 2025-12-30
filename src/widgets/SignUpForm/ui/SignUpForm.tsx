@@ -102,7 +102,6 @@ const SignUpForm = () => {
 
       const res = await signIn('credentials', {
         email: data.email,
-        //username: data.username,
         password: data.password,
         redirect: false,
       });

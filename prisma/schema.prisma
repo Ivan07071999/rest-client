@@ -27,6 +27,9 @@ model History {
   size String
   time String
   userId Int
+  body    Json?
+  headers Json?
+  data Json?
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
