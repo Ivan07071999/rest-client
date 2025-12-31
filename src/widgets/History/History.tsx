@@ -11,11 +11,12 @@ const History = ({ data } : HistoryProps) => {
   const t = useTranslations('HistoryPage');
   const rows = data ?? [];
 
+  if (data?.length === 0) return <h1>{t('noHistory')}</h1>;
+
   return (
     <>
       <h1 className={styles.pageTitle}>{t('head')}</h1>
       <p className={styles.pageDesc}>{t('description')}</p>
-
       <div className={styles.card}>
         <div className={styles.head}>
           <div>

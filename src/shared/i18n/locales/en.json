@@ -148,6 +148,7 @@
     "511": "Network Authentication Required"
   },
   "HistoryPage": {
+    "noHistory": "Your search history is empty",
     "head": "History",
     "description": "Query history and performance metrics",
     "table": {

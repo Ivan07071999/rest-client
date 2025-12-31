@@ -1,11 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
 import { requestSlice } from '@/shared/store/reducers/requestSlice';
 import { HandleRequestMethod } from '@/features/requests/requestMethodHandler';
 import { createHistoryEntry, saveHistoryToDataBase } from '@/features/requests/requestHelpers';
+import { resolveUrl } from '../../features/validation/urlTransformer';
 import styles from './SendForm.module.css';
 
 export type HistoryBodyItem = Record<string, string>;
@@ -37,8 +37,8 @@ export interface ApiError extends Error {
 
 const SendForm = () => {
   const t = useTranslations();
-  const [value, setValue] = useState<string>('');
   const dispatch = useAppDispatch();
+  const { variablesObj } = useAppSelector((state) => state.variablesSlice);
   const { methods, currentMethod, body, inputValue } = useAppSelector(
     (state) => state.requestSlice
   );
@@ -52,7 +52,6 @@ const SendForm = () => {
 
   const handleInputValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = event.target.value;
-    setValue(inputValue);
     dispatch(changeInputValue(inputValue));
   };
 
@@ -60,9 +59,11 @@ const SendForm = () => {
 
   const handleFetchClick = async (): Promise<void> => {
     console.log('click');
+    const url = resolveUrl(inputValue, variablesObj);
+    console.log('URL', url);
 
     const params = {
-      url: inputValue,
+      url: url,
       headers: headers,
       body: body,
     };
@@ -74,7 +75,7 @@ const SendForm = () => {
 
     try {
       console.log('ЗАПУСК МЕТОДА:', currentMethod);
-      result = await executeRequest(currentMethod, value, params);
+      result = await executeRequest(currentMethod, url, params);
 
       console.log('RESULT', result);
       console.log('Статус ответа:', result.data.status);
@@ -113,7 +114,11 @@ const SendForm = () => {
       );
     }
     const historyEntry = createHistoryEntry(
-      currentMethod, value, result, body, headers
+      currentMethod,
+      url,
+      result,
+      body,
+      headers
     );
 
     console.log('Отправляем в БД:', historyEntry);
