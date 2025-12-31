@@ -9,9 +9,7 @@ import styles from './HeaderItem.module.css';
 
 const HeaderItem = () => {
   const t = useTranslations('RequestHeaders');
-
-  const { items, headers } = useAppSelector((state) => state.itemsSlice);
-
+  const { items } = useAppSelector((state) => state.itemsSlice);
   const dispatch = useAppDispatch();
   const {
     deleteItem,

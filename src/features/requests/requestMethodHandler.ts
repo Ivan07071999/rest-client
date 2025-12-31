@@ -20,13 +20,14 @@ export const HandleRequestMethod = () => {
 
   const actionsMap = new Map<
     string,
-    (url: string, params: ParamsType) => Promise<any>>([
-      ['GET', async (url) => await fetchData(url)],
-      ['DELETE', async (url) => await deleteResource(url)],
-      ['POST', async (_, params) => await postData(params)],
-      ['PUT', async (_, params) => await putData(params)],
-      ['PATCH', async (_, params) => await patchData(params)],
-    ]);
+    (url: string, params: ParamsType) => Promise<any>
+      >([
+        ['GET', async (url) => await fetchData(url)],
+        ['DELETE', async (url) => await deleteResource(url)],
+        ['POST', async (_, params) => await postData(params)],
+        ['PUT', async (_, params) => await putData(params)],
+        ['PATCH', async (_, params) => await patchData(params)],
+      ]);
 
   const executeRequest = async (
     method: string,

@@ -7,11 +7,13 @@ import { patchApi } from '../services/patchData';
 import itemsSlice from './reducers/headerItemsSlice';
 import containerSlice from './reducers/containerSwitcher';
 import requestSlice from './reducers/requestSlice';
+import variablesSlice from './reducers/variables';
 
 const rootReducer = combineReducers({
   itemsSlice,
   containerSlice,
   requestSlice,
+  variablesSlice,
   [getAPI.reducerPath]: getAPI.reducer,
   [deleteAPI.reducerPath]: deleteAPI.reducer,
   [postApi.reducerPath]: postApi.reducer,

@@ -1,9 +1,8 @@
-'use client'; // <-- ЭТО КЛИЕНТСКИЙ КОМПОНЕНТ
+'use client';
 
 import { Provider } from 'react-redux';
 import { setupStore } from '@/shared/store/store';
 
-// Создаем стор ОДИН РАЗ
 const store = setupStore();
 
 export function Providers({ children }: { children: React.ReactNode }) {

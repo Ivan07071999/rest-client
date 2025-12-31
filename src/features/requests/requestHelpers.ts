@@ -5,7 +5,7 @@ import {
 
 type ServerData = unknown;
 
-interface ApiResponseData {
+export interface ApiResponseData {
   endpointName: string;
   fulfilledTimeStamp?: number;
   isError: boolean;

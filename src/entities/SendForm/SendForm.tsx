@@ -59,13 +59,14 @@ const SendForm = () => {
   const { executeRequest } = HandleRequestMethod();
 
   const handleFetchClick = async (): Promise<void> => {
-    if (!value) return;
+    console.log('click');
 
     const params = {
-      url: value,
+      url: inputValue,
       headers: headers,
       body: body,
     };
+    console.log('params', params);
 
     let result;
     //let isError = false;

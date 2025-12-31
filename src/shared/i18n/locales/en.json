@@ -159,5 +159,11 @@
       "size": "Size",
       "time": "Time"
     }
+  },
+  "Variables": {
+    "head": "Variables",
+    "description": "Create variables for your queries",
+    "variable": "Variable",
+    "value": "Value"
   }
 }
