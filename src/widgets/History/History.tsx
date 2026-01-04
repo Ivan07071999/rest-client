@@ -11,7 +11,7 @@ const History = ({ data } : HistoryProps) => {
   const t = useTranslations('HistoryPage');
   const rows = data ?? [];
 
-  if (data?.length === 0) return <h1>{t('noHistory')}</h1>;
+  if (data?.length === 0 || !data) return <h1>{t('noHistory')}</h1>;
 
   return (
     <>

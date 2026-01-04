@@ -7,7 +7,7 @@ export const getUserHistory = async (
   try {
     const data = await prisma.history.findMany({
       where: { userId: id },
-      orderBy: { time: 'desc' },
+      orderBy: { id: 'desc' },
     });
 
     const formattedData: historyEntryType[] = data.map((item) => ({

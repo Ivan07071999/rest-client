@@ -11,6 +11,7 @@ const HistoryPage = async () => {
   if (!session) return <div>No history</div>;
 
   const data = await getUserHistory(Number(session.user.id));
+  console.log("HISTORY", data);
 
   return (
     <section>

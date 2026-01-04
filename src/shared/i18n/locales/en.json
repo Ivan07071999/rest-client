@@ -1,6 +1,6 @@
 {
   "Header": {
-    "title": "Postman",
+    "title": "REST client",
     "switcher": "Switch language",
     "buttons": {
       "signin": "Sign in",
@@ -166,5 +166,10 @@
     "description": "Create variables for your queries",
     "variable": "Variable",
     "value": "Value"
+  },
+  "404": {
+    "title": "404 - Page not found",
+    "description": "Sorry, but the page you requested does not exist.",
+    "link": "Return to home"
   }
 }

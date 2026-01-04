@@ -22,9 +22,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(history);
   } catch (error) {
-    console.error('Ошибка при получении истории:', error);
+    console.error('Error getting history:', error);
     return NextResponse.json(
-      { error: 'Не удалось загрузить историю' },
+      { error: 'Failed to load history' },
       { status: 500 }
     );
   }

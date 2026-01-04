@@ -29,12 +29,12 @@ export async function POST(request: NextRequest) {
 
     if (error.code === 'P2002') {
       return NextResponse.json(
-        { error: 'Пользователь с таким email уже существует' },
+        { error: 'The user email address already exists' },
         { status: 409 }
       );
     }
-    console.error('Ошибка при создании пользователя:', err);
+    console.error('Error creating user:', err);
 
-    return NextResponse.json({ error: 'Внутренняя ошибка' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
   }
 }

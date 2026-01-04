@@ -18,6 +18,7 @@ const HistoryTable = ({ data }: { data: historyEntryType }) => {
     selectMethod,
   } = requestSlice.actions;
   const { setHeaders } = headerItemsSlice.actions;
+  const statusStyleClass = styles[`status-${data.status.toString()[0]}`];
 
   const handleRowClick = () => {
     dispatch(
@@ -45,17 +46,17 @@ const HistoryTable = ({ data }: { data: historyEntryType }) => {
   return (
     <tr className={styles.row} onClick={handleRowClick}>
       <td className={`${styles.cell} ${styles.method}`}>
-        <span className={styles.methodBadge}>{data.method}</span>
+        <span className={`${styles.methodBadge} ${styles[data.method]}`}>{data.method}</span>
       </td>
       <td className={`${styles.cell} ${styles.endpoint}`}>{data.endpoint}</td>
       <td className={`${styles.cell} ${styles.status}`}>
         <span className={styles.statusPill}>
-          <span className={styles.dot} />
+          <span className={`${styles.dot} ${statusStyleClass}`} />
           {data.status}
         </span>
       </td>
-      <td className={`${styles.cell} ${styles.duration}`}>{data.duration}</td>
-      <td className={`${styles.cell} ${styles.size}`}>{data.size}</td>
+      <td className={`${styles.cell} ${styles.duration}`}>{data.duration} ms</td>
+      <td className={`${styles.cell} ${styles.size}`}>{data.size} B</td>
       <td className={`${styles.cell} ${styles.time}`}>{data.time}</td>
     </tr>
   );

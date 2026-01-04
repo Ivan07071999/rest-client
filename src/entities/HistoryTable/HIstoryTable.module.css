@@ -15,7 +15,7 @@
 
 .method { 
   width: 110px;
-   color: var(--muted);
+  color: var(--muted);
 }
 
 .methodBadge {
@@ -26,7 +26,6 @@
   letter-spacing: .3px;
   border: 1px solid var(--input-line);
   background: var(--input);
-  color: var(--text);
 }
 
 .endpoint {
@@ -71,6 +70,46 @@
   min-width: 220px;
   width: 220px;
   color: var(--muted);
+}
+
+.status-1 { 
+  background-color: #60A5FA; 
+}
+
+.status-2 { 
+  background-color: var(--success); 
+}
+
+.status-3 { 
+  background-color: #F59E0B; 
+}
+
+.status-4 { 
+  background-color: #F97316; 
+}
+
+.status-5 { 
+  background-color: var(--error); 
+}
+
+.GET {
+  color: var(--success);
+}
+
+.POST {
+  color: #1D4ED8;
+}
+
+.PUT {
+  color: #3B8BB9;
+}
+
+.PATCH {
+  color: #F39C12;
+}
+
+.DELETE {
+  color: var(--error);
 }
 
 @media (max-width: 720px) {

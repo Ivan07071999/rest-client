@@ -23,12 +23,13 @@
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--pad-x);
+  padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   min-height: var(--header-h);
+  cursor: pointer;
 }
 
 .logo-container,
@@ -41,7 +42,13 @@
 .logo-container {
   flex: 0 1 auto;
   min-width: 0;
+  background-color: transparent;
 }
+
+.logo {
+  background: transparent;
+}
+
 
 .links {
   flex: 0 1 auto;

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import LocaleSwitcher from '@/shared/LocaleSwitcher/LocaleSwitcher';
 import Tabs from '@/entities/Tabs/Tabs';
 import logo from '../../../../public/logo.png';
@@ -10,15 +11,15 @@ import styles from './Header.module.css';
 
 export const Header = () => {
   const t = useTranslations();
+  const router = useRouter();
   return (
     <header className={styles.header}>
       <div className={styles['header-content']}>
-        <div className={styles['logo-container']}>
-          <Image
+        <div className={styles['logo-container']} onClick={() => router.push('/')}>
+          <Image className={styles.logo}
             src={logo}
             alt={'logo'}
-            width={40}
-            height={40}
+            height={30}
             loading="eager"
           />
           <h2>{t('Header.title')}</h2>

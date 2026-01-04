@@ -29,7 +29,7 @@ export async function addHistoryToUser(userId: number, data: TypeOfData) {
     });
     return updatedUser;
   } catch (err) {
-    console.error('ошибка добавления истории', err);
-    throw new Error('Не удалось добавить историю');
+    console.error('Error adding history', err);
+    throw new Error('Failed to add story');
   }
 };

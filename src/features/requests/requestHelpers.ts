@@ -2,6 +2,7 @@ import {
   historyEntryType,
   HistoryHeaderItem,
 } from '@/entities/SendForm/SendForm';
+import { QueryResult } from './requestMethodHandler';
 
 type ServerData = unknown;
 
@@ -16,6 +17,12 @@ export interface ApiResponseData {
   requestId: number | string;
   startedTimeStamp?: number;
   status: string;
+  error?: {
+    error?: {
+      payload: unknown;
+      status: number | string
+    }
+  };
   data: RequestResult;
 }
 
@@ -37,14 +44,14 @@ const parseBody = (body: string) => {
 export const createHistoryEntry = (
   method: string,
   endpoint: string,
-  apiResponse: ApiResponseData,
+  apiResponse: ApiResponseData | QueryResult,
   rawBody: string,
   headers: HistoryHeaderItem[] | null
 ) => {
   console.log('API RESPONSE', apiResponse);
 
   const dataPayload =
-    !apiResponse.isError && apiResponse.data.payload
+    !apiResponse?.isError && apiResponse?.data?.payload
       ? apiResponse.data.payload
       : {};
 
@@ -59,7 +66,9 @@ export const createHistoryEntry = (
   return {
     method,
     endpoint,
-    status: String(apiResponse.data.status),
+    status: String(
+      apiResponse?.data?.status || apiResponse.error?.error.status || 500
+    ),
     duration,
     size: dataSize,
     time: new Date().toLocaleString(),
@@ -73,7 +82,7 @@ export const saveHistoryToDataBase = async (
   historyEntry: historyEntryType,
   id: number
 ) => {
-  console.log('user id',id);
+  console.log('ID', id);
 
   try {
     const response = await fetch('/api/history/add', {

@@ -1,10 +1,17 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useSession } from 'next-auth/react';
 import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
 import { requestSlice } from '@/shared/store/reducers/requestSlice';
-import { HandleRequestMethod } from '@/features/requests/requestMethodHandler';
-import { createHistoryEntry, saveHistoryToDataBase } from '@/features/requests/requestHelpers';
+import {
+  HandleRequestMethod,
+  QueryResult,
+} from '@/features/requests/requestMethodHandler';
+import {
+  createHistoryEntry,
+  saveHistoryToDataBase,
+} from '@/features/requests/requestHelpers';
 import { resolveUrl } from '../../features/validation/urlTransformer';
 import styles from './SendForm.module.css';
 
@@ -28,7 +35,10 @@ export type historyEntryType = {
 };
 
 export interface ApiError extends Error {
-  status?: number;
+  error: {
+    payload: unknown;
+    status: string |number
+  };
   response?: {
     status?: number;
     data?: unknown;
@@ -36,13 +46,16 @@ export interface ApiError extends Error {
 }
 
 const SendForm = () => {
+  const { data: session } = useSession();
+  console.log('сессия', session?.user.id);
+
   const t = useTranslations();
   const dispatch = useAppDispatch();
   const { variablesObj } = useAppSelector((state) => state.variablesSlice);
   const { methods, currentMethod, body, inputValue } = useAppSelector(
     (state) => state.requestSlice
   );
-  const { headers, userId } = useAppSelector((state) => state.itemsSlice);
+  const { headers } = useAppSelector((state) => state.itemsSlice);
   const { selectMethod, changeInputValue, setApiState, setResponseStatus } =
     requestSlice.actions;
 
@@ -69,35 +82,41 @@ const SendForm = () => {
     };
     console.log('params', params);
 
-    let result;
-    //let isError = false;
-    let finalStatus = 500;
+    let result: QueryResult;
+    let finalStatus: string | number;
 
     try {
       console.log('ЗАПУСК МЕТОДА:', currentMethod);
-      result = await executeRequest(currentMethod, url, params);
+      result = await executeRequest(currentMethod, url, params) as QueryResult;
+      if (result.error) {
+        throw result;
+      }
+      console.log('Catch не отработал');
 
       console.log('RESULT', result);
-      console.log('Статус ответа:', result.data.status);
-      console.log('Данные:', result.data.payload);
+      if (result.data) {
+        console.log('Статус ответа:', result.data.status);
+        console.log('Данные:', result.data.payload);
 
-      finalStatus = result.data.status;
+        finalStatus = result.data.status;
 
-      dispatch(
-        setApiState({
-          apiIsLoading: false,
-          apiIsError: false,
-          apiData: result.data.payload,
-        })
-      );
-      dispatch(setResponseStatus(finalStatus));
+        dispatch(
+          setApiState({
+            apiIsLoading: false,
+            apiIsError: false,
+            apiData: result.data.payload,
+          })
+        );
+        dispatch(setResponseStatus(finalStatus));
+      }
     } catch (err) {
       //isError = true;
       console.error('ОШИБКА ЗАПРОСА:', err);
 
       const error = err as ApiError;
 
-      finalStatus = error.status || error.response?.status || 500;
+      finalStatus = error.error.status || error.response?.status || 500;
+      console.log('err status', finalStatus);
 
       dispatch(setResponseStatus(finalStatus));
 
@@ -112,6 +131,15 @@ const SendForm = () => {
           apiData: null,
         })
       );
+      result = {
+        isError: true,
+        isSuccess: false,
+        isLoading: false,
+        isUninitialized: false,
+        requestId: '',
+        // error: error,
+        data: undefined,
+      };
     }
     const historyEntry = createHistoryEntry(
       currentMethod,
@@ -122,7 +150,8 @@ const SendForm = () => {
     );
 
     console.log('Отправляем в БД:', historyEntry);
-    if (userId) await saveHistoryToDataBase(historyEntry, userId);
+    if (session?.user.id)
+      await saveHistoryToDataBase(historyEntry, session?.user.id);
   };
 
   return (

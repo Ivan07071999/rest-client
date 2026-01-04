@@ -7,10 +7,7 @@ export async function POST(request: NextRequest) {
     const { userId, historyEntry } = body;
 
     if (!userId || !historyEntry) {
-      return NextResponse.json(
-        { error: 'Отсутствуют данные' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'No data available' }, { status: 400 });
     }
     const updatedUser = await prisma.user.update({
       where: { id: Number(userId) },
@@ -34,9 +31,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(updatedUser, { status: 200 });
   } catch (error) {
-    console.error('Ошибка при добавлении истории:', error);
+    console.error('Error adding history:', error);
     return NextResponse.json(
-      { error: 'Не удалось добавить историю' },
+      { error: 'Failed to add story' },
       { status: 500 }
     );
   }

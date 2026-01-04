@@ -7,7 +7,6 @@
   --muted:#9aa8b4;
   --input:#0f1318;
   --input-line:#2a343f;
-  --accent:#7C4DFF;
   --success:#2fbf71;
   --error:#ff5d5d;
   --radius: 12px;
@@ -47,6 +46,31 @@ section {
   justify-content: center;
   padding: 4.5rem 16px;
   gap: 1rem;
+}
+
+.wrapper404 {
+  margin: 20% auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 2rem;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+.head404 {
+  color: var(--text);
+}
+
+.link {
+  color: var(--muted);
+}
+
+.description404 {
+  color: var(--text);
 }
 
 @media (prefers-color-scheme: dark) {

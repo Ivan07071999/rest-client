@@ -88,7 +88,8 @@ export const requestSlice = createSlice({
     setApiState: (
       state,
       action: PayloadAction<
-        Partial<Omit<IRequestState, 'methods' | 'currentMethod' | 'inputValue'>>>
+        Partial<Omit<IRequestState, 'methods' | 'currentMethod' | 'inputValue'>>
+      >
     ) => {
       Object.assign(state, action.payload);
     },
@@ -96,7 +97,7 @@ export const requestSlice = createSlice({
       state.bodyType = action.payload;
     },
     setErrorJSON(state, action: PayloadAction<string>) {
-      if (action.payload !== 'JSON' && state.bodyType !== "TEXT") {
+      if (action.payload !== 'JSON' && state.bodyType !== 'TEXT') {
         state.isJSON = true;
       } else {
         state.isJSON = false;
@@ -107,7 +108,7 @@ export const requestSlice = createSlice({
     },
     setSnippetInState(state, action: PayloadAction<string>) {
       state.snippet = action.payload;
-    }
+    },
   },
 });
 

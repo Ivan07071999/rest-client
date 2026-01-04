@@ -33,12 +33,12 @@
   height: 36px;
   padding: 0 10px;
   border-radius:10px;
-  border: 1px solid #9a3412;
-  background: #f97316;
-  color: var(--text);
+  border: 1px solid var(--input-line);
+  background: var(--text);
+  color: var(--bg);
   font-weight: 700;
-  cursor:pointer;
-  transition:filter .2s, transform .1s;
+  cursor: pointer;
+  transition: filter .2s, transform .1s;
     &:hover {
       filter: brightness(1.1)
     }
