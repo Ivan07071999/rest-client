@@ -9,6 +9,7 @@ import {
   QueryResult,
 } from '@/features/requests/requestMethodHandler';
 import {
+  ApiResponseData,
   createHistoryEntry,
   saveHistoryToDataBase,
 } from '@/features/requests/requestHelpers';
@@ -37,7 +38,7 @@ export type historyEntryType = {
 export interface ApiError extends Error {
   error: {
     payload: unknown;
-    status: string |number
+    status: string | number;
   };
   response?: {
     status?: number;
@@ -82,12 +83,14 @@ const SendForm = () => {
     };
     console.log('params', params);
 
-    let result: QueryResult;
+    let result: QueryResult | ApiResponseData;
     let finalStatus: string | number;
 
     try {
       console.log('ЗАПУСК МЕТОДА:', currentMethod);
-      result = await executeRequest(currentMethod, url, params) as QueryResult;
+      result = (await executeRequest(currentMethod, url, params)) as
+        | QueryResult
+        | ApiResponseData;
       if (result.error) {
         throw result;
       }

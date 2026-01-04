@@ -19,7 +19,7 @@ export interface ApiResponseData {
   status: string;
   error?: {
     error?: {
-      payload: unknown;
+      payload?: unknown;
       status: number | string
     }
   };
@@ -67,7 +67,7 @@ export const createHistoryEntry = (
     method,
     endpoint,
     status: String(
-      apiResponse?.data?.status || apiResponse.error?.error.status || 500
+      apiResponse?.data?.status || apiResponse.error?.error?.status || 500
     ),
     duration,
     size: dataSize,
