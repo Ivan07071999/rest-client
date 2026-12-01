@@ -1,8 +1,14 @@
 .profile-elements {
-  height: 90%;
+  width: min(100%, 40rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.profile-elements h1 {
+  font-size: clamp(1.4rem, 5vw, 2rem);
 }

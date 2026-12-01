@@ -1,15 +1,49 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import HistoryTable from '@/entities/HistoryTable/HistoryTable';
-import { historyEntryType } from '@/entities/SendForm/SendForm';
+import { historyEntryType, HistoryTable } from '@/entities/history';
+import { headerItemsSlice, requestSlice } from '@/entities/request';
+import { useAppDispatch } from '@/shared/store';
 import styles from './History.module.css';
 
 type HistoryProps = { data?: historyEntryType[] };
 
 const History = ({ data } : HistoryProps) => {
   const t = useTranslations('HistoryPage');
+  const router = useRouter();
+  const dispatch = useAppDispatch();
   const rows = data ?? [];
+  const {
+    setBody,
+    setResponseStatus,
+    changeInputValue,
+    setApiState,
+    selectMethod,
+  } = requestSlice.actions;
+  const { setHeaders } = headerItemsSlice.actions;
+
+  const openEntry = (entry: historyEntryType) => {
+    dispatch(
+      setApiState({
+        apiIsLoading: false,
+        apiIsError: false,
+        apiData: entry.data,
+      })
+    );
+    if (entry.body) {
+      const bodyString =
+        typeof entry.body === 'object'
+          ? JSON.stringify(entry.body, null, 2)
+          : String(entry.body || '');
+      dispatch(setBody(bodyString));
+    }
+    if (entry.headers) dispatch(setHeaders(entry.headers));
+    dispatch(selectMethod(entry.method));
+    dispatch(setResponseStatus(entry.status));
+    dispatch(changeInputValue(entry.endpoint));
+    router.push('/profile/rest-client');
+  };
 
   if (data?.length === 0 || !data) return <h1>{t('noHistory')}</h1>;
 
@@ -38,7 +72,7 @@ const History = ({ data } : HistoryProps) => {
             </thead>
             <tbody>
               {rows.map((item) => (
-                <HistoryTable key={item.id} data={item} />
+                <HistoryTable key={item.id} data={item} onOpen={openEntry} />
               ))}
             </tbody>
           </table>

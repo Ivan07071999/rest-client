@@ -10,6 +10,7 @@
   },
   "HomeSection": {
     "head": "Welcome!",
+    "description": "A small HTTP client. Choose a method, set the URL, headers and body, send the request and read the response. History and variables stay in your profile.",
     "title": "Log in or register"
   },
   "Footer": {

@@ -1,13 +1,9 @@
-import { Suspense } from 'react';
-import Loader from '@/shared/ui/Loader/Loader';
-import Variables from '@/widgets/Variables/Variables';
+import Variables from '@/widgets/Variables';
 
 const VariablesPage = () => {
   return (
     <section>
-      <Suspense fallback={<Loader />}>
-        <Variables />
-      </Suspense>
+      <Variables />
     </section>
   );
 };

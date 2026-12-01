@@ -2,10 +2,10 @@
 
 import { Session } from "next-auth";
 import { useTranslations } from "next-intl";
-import Tabs from "@/entities/Tabs/Tabs";
+import { headerItemsSlice } from "@/entities/request";
+import { useAppDispatch } from "@/shared/store";
+import { Tabs } from "@/shared/ui";
 import './UserProfile.css';
-import { useAppDispatch } from "@/features/hooks/redux";
-import { headerItemsSlice } from "@/shared/store/reducers/headerItemsSlice";
 
 const UserProfile = ({ session }: { session: Session | null }) => {
   const dispatch = useAppDispatch();

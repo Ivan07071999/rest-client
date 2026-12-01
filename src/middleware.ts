@@ -11,7 +11,7 @@ const intlMiddleware = createMiddleware({
   localePrefix: 'always',
 });
 
-const protectedRoutes = ['/profile', '/stories', '/variables', '/protected'];
+const protectedRoutes = ['/profile'];
 
 export default async function middleware(req: NextRequest) {
   const i18nResponse = intlMiddleware(req);

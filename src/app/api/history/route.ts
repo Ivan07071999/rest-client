@@ -1,24 +1,21 @@
-// src/app/api/history/route.ts
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
 import { prisma } from '@/prisma-db';
+import { authConfig } from '@/shared/config';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url);
-    const userId = searchParams.get('userId');
+    const session = await getServerSession(authConfig);
+    const userId = session?.user?.id;
 
-    let history;
-
-    if (userId) {
-      history = await prisma.history.findMany({
-        where: { userId: Number(userId) },
-        orderBy: { time: 'desc' },
-      });
-    } else {
-      history = await prisma.history.findMany({
-        orderBy: { time: 'desc' },
-      });
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
+    const history = await prisma.history.findMany({
+      where: { userId: Number(userId) },
+      orderBy: { time: 'desc' },
+    });
 
     return NextResponse.json(history);
   } catch (error) {

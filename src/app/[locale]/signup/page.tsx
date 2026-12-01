@@ -1,4 +1,4 @@
-import SignUpForm from "@/widgets/SignUpForm/ui/SignUpForm";
+import { SignUpForm } from '@/features/auth';
 
 const page = () => {
   return (

@@ -1,9 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import VariablesItem from '@/entities/VariablesItem/VariablesItem';
-import { useAppDispatch, useAppSelector } from '@/features/hooks/redux';
-import { variablesSlice } from '@/shared/store/reducers/variables';
+import { VariablesItem, variablesSlice } from '@/entities/variable';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import styles from './Variables.module.css';
 
 const Variables = () => {

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { Header } from '@/shared/ui/Header';
-import Footer from '@/shared/ui/Footer/Footer';
+import { Header } from '@/widgets/header';
+import { Footer } from '@/shared/ui';
 
 export default async function LocaleLayout({
   children,

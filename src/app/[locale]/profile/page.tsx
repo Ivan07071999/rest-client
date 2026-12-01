@@ -1,17 +1,20 @@
-import { getServerSession, Session } from 'next-auth';
 import { Suspense } from 'react';
-import { authConfig } from '@/shared/config/auth';
-import UserProfile from '@/widgets/UserProfile/UserProfile';
-import Loader from '@/shared/ui/Loader/Loader';
+import { getServerSession } from 'next-auth';
+import { authConfig } from '@/shared/config';
+import { Loader } from '@/shared/ui';
+import UserProfile from '@/widgets/UserProfile';
 
-export default async function Profile() {
-  const session: Session | null = await getServerSession(authConfig);
-  console.log('session', session);
+async function ProfileContent() {
+  const session = await getServerSession(authConfig);
 
+  return <UserProfile session={session} />;
+}
+
+export default function Profile() {
   return (
     <section>
       <Suspense fallback={<Loader />}>
-        <UserProfile session={session} />
+        <ProfileContent />
       </Suspense>
     </section>
   );

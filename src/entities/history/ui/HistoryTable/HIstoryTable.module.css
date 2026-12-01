@@ -1,0 +1,126 @@
+.row {
+  transition: background-color 0.2s ease-out;
+  cursor: pointer;
+  &:hover {
+    background: var(--card-2);
+  }
+}
+
+.cell {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.method { 
+  width: 110px;
+  color: var(--muted);
+}
+
+.methodBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: .3px;
+  border: 1px solid var(--input-line);
+  background: var(--input);
+}
+
+.endpoint {
+  color: var(--success);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+
+.status {
+   width: 160px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--input);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.duration {
+  width: 110px;
+  color: var(--muted);
+}
+
+.size {
+  width: 90px;
+  color: var(--muted);
+}
+
+.time {
+  min-width: 220px;
+  width: 220px;
+  color: var(--muted);
+}
+
+.status-1 { 
+  background-color: #60A5FA; 
+}
+
+.status-2 { 
+  background-color: var(--success); 
+}
+
+.status-3 { 
+  background-color: #F59E0B; 
+}
+
+.status-4 { 
+  background-color: #F97316; 
+}
+
+.status-5 { 
+  background-color: var(--error); 
+}
+
+.GET {
+  color: var(--success);
+}
+
+.POST {
+  color: #1D4ED8;
+}
+
+.PUT {
+  color: #3B8BB9;
+}
+
+.PATCH {
+  color: #F39C12;
+}
+
+.DELETE {
+  color: var(--error);
+}
+
+@media (max-width: 720px) {
+  .cell {
+    padding: 10px 12px;
+  }
+
+  .time,
+  .duration,
+  .size {
+    display: none;
+  }
+}

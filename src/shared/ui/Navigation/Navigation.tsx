@@ -10,7 +10,6 @@ const Navigation = () => {
   const t = useTranslations('Header.buttons');
   const session = useSession();
 
-  //console.log(session);
 
   return (
     <nav className='navigation'>

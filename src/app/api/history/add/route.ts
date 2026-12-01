@@ -1,15 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
 import { prisma } from '@/prisma-db';
+import { authConfig } from '@/shared/config';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { userId, historyEntry } = body;
+    const session = await getServerSession(authConfig);
+    const userId = session?.user?.id;
 
-    if (!userId || !historyEntry) {
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const { historyEntry } = body;
+
+    if (!historyEntry) {
       return NextResponse.json({ error: 'No data available' }, { status: 400 });
     }
-    const updatedUser = await prisma.user.update({
+
+    await prisma.user.update({
       where: { id: Number(userId) },
       data: {
         history: {
@@ -26,10 +36,9 @@ export async function POST(request: NextRequest) {
           },
         },
       },
-      include: { history: true },
     });
 
-    return NextResponse.json(updatedUser, { status: 200 });
+    return NextResponse.json({ ok: true }, { status: 200 });
   } catch (error) {
     console.error('Error adding history:', error);
     return NextResponse.json(

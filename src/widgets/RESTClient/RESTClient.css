@@ -1,9 +1,10 @@
 .rest-wrapper {
+  width: 100%;
   max-width: 1280px;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 clamp(0px, 1vw, 16px);
 }
 
 .rest-container {
@@ -34,10 +35,9 @@
 
 .rest-subhead {
   text-align: center;
-  font-size: 28px;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
   font-weight: 800;
   letter-spacing: 0.2px;
-  text-align: center;
 }
 
 .rest-description {

@@ -1,16 +1,14 @@
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
 
 export default function NotFound() {
-
-  const t = useTranslations('404');
-
   return (
     <div className="wrapper404">
-      <h2 className="head404">{t('title')}</h2>
-      <p className="description404">{t('description')}</p>
+      <h2 className="head404">404 - Page not found</h2>
+      <p className="description404">
+        Sorry, but the page you requested does not exist.
+      </p>
       <Link className="link" href="/">
-        {t('link')}
+        Return to home
       </Link>
     </div>
   );

@@ -2,13 +2,22 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/prisma-db';
 
+type RegisterBody = {
+  email?: unknown;
+  password?: unknown;
+  username?: unknown;
+};
+
 export async function POST(request: NextRequest) {
   try {
-    const { email, password, username } = await request.json();
+    const body = await request.json() as RegisterBody;
+    const email = typeof body.email === 'string' ? body.email : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    const username = typeof body.username === 'string' ? body.username : '';
 
-    if (!email && !password && !username) {
+    if (!email || !password || !username) {
       return NextResponse.json(
-        { error: 'Email and password is required' },
+        { error: 'Email, username and password are required' },
         { status: 400 }
       );
     }
@@ -17,9 +26,14 @@ export async function POST(request: NextRequest) {
 
     const newUser = await prisma.user.create({
       data: {
-        email: email,
+        email,
         password: hashedPassword,
-        username: username,
+        username,
+      },
+      select: {
+        id: true,
+        email: true,
+        username: true,
       },
     });
 

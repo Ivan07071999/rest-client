@@ -1,4 +1,4 @@
-import { historyEntryType, HistoryHeaderItem } from '@/entities/SendForm/SendForm';
+import { historyEntryType, HistoryHeaderItem } from '@/entities/history';
 import { prisma } from '@/prisma-db';
 
 export const getUserHistory = async (

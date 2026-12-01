@@ -1,11 +1,11 @@
 'use client';
 
 import { useTranslations } from 'use-intl';
-import SendForm from '@/entities/SendForm/SendForm';
-import TabList from '@/entities/TabList/TabList';
-import Response from '@/entities/Response/Response';
 import './RESTClient.css';
-import Switcher from '@/entities/Switcher';
+import Response from './ui/Response/Response';
+import SendForm from './ui/SendForm/SendForm';
+import Switcher from './ui/Switcher';
+import TabList from './ui/TabList/TabList';
 
 const RESTClient = () => {
 

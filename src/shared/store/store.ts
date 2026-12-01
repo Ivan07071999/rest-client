@@ -1,39 +1,26 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { getAPI } from '../services/getData';
-import { deleteAPI } from '../services/deleteData';
-import { postApi } from '../services/postAPI';
-import { putApi } from '../services/putData';
-import { patchApi } from '../services/patchData';
-import itemsSlice from './reducers/headerItemsSlice';
-import containerSlice from './reducers/containerSwitcher';
-import requestSlice from './reducers/requestSlice';
-import variablesSlice from './reducers/variables';
+import {
+  configureStore,
+  type Middleware,
+  type Reducer,
+  type ThunkDispatch,
+  type UnknownAction,
+} from '@reduxjs/toolkit';
 
-const rootReducer = combineReducers({
-  itemsSlice,
-  containerSlice,
-  requestSlice,
-  variablesSlice,
-  [getAPI.reducerPath]: getAPI.reducer,
-  [deleteAPI.reducerPath]: deleteAPI.reducer,
-  [postApi.reducerPath]: postApi.reducer,
-  [putApi.reducerPath]: putApi.reducer,
-  [patchApi.reducerPath]: patchApi.reducer
-});
+// Поля добавляет src/app/store.ts через declaration merging.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface AppState {}
 
-export const setupStore = () => {
+export const setupStore = (
+  reducer: Reducer,
+  extraMiddleware: Middleware[] = [],
+) => {
   return configureStore({
-    reducer: rootReducer,
+    reducer,
     middleware: (getDefaultMiddleware) =>
-      getDefaultMiddleware()
-        .concat(getAPI.middleware)
-        .concat(deleteAPI.middleware)
-        .concat(postApi.middleware)
-        .concat(putApi.middleware)
-        .concat(patchApi.middleware)
+      getDefaultMiddleware().concat(extraMiddleware),
   });
 };
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = AppState;
 export type AppStore = ReturnType<typeof setupStore>;
-export type AppDispatch = AppStore['dispatch'];
+export type AppDispatch = ThunkDispatch<RootState, undefined, UnknownAction>;

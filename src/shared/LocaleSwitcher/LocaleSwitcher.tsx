@@ -22,7 +22,6 @@ export default function LocaleSwitcher() {
 
   return (
     <div className={styles['switch-lang-container']}>
-      {/* <span >{t('Header.switcher')}</span> */}
       <Image src={langImg} alt='lang' />
       <select
         className={styles.select}

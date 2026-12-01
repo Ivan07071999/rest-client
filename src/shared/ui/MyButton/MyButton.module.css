@@ -7,10 +7,20 @@
   border: 1px solid var(--line);
   background: var(--card-2);
   color: var(--text);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
   font-weight: 700;
   cursor: pointer;
   transition: 0.3s ease;
   &:hover {
     background-color: var(--card2);
+  }
+}
+
+@media (max-width: 640px) {
+  .custom-button {
+    padding: 8px 10px;
+    font-size: 13px;
   }
 }

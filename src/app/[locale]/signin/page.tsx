@@ -1,4 +1,4 @@
-import SigninForm from "@/widgets/SigninForm/SigninForm";
+import { SigninForm } from '@/features/auth';
 
 const page = () => {
   return (
