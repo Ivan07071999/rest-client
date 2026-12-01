@@ -1,21 +1,11 @@
 import { getRequestConfig } from 'next-intl/server';
+import { defaultLocale, isAppLocale } from './config';
 
-export default getRequestConfig(async ({ locale }) => {
-  const fallbackLocale = 'en';
-  const selectedLocale = locale || fallbackLocale;
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale =
+    requested && isAppLocale(requested) ? requested : defaultLocale;
+  const messages = (await import(`./locales/${locale}.json`)).default;
 
-  try {
-    const messages = (await import(`./locales/${selectedLocale}.json`)).default;
-    return { locale: selectedLocale, messages };
-  } catch (error: unknown) {
-    if (error instanceof Error) {
-      console.error(
-        `Failed to load messages for locale "${selectedLocale}". Falling back to "${fallbackLocale}".`
-      );
-    }
-
-    const fallbackMessages = (await import(`./locales/${fallbackLocale}.json`))
-      .default;
-    return { locale: fallbackLocale, messages: fallbackMessages };
-  }
+  return { locale, messages };
 });

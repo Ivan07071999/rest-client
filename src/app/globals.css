@@ -41,7 +41,7 @@ a {
   text-decoration: none;
 }
 
-section {
+main {
   width: 100%;
   flex: 1 0 auto;
   min-width: 0;
@@ -53,7 +53,7 @@ section {
   gap: 1rem;
 }
 
-section > * {
+main > * {
   max-width: 100%;
   min-width: 0;
 }

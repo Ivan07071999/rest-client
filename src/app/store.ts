@@ -18,10 +18,9 @@ import {
   variablesReducer,
   type variablesStateType,
 } from '@/entities/variable';
-import {
-  containerReducer,
+import containerReducer, {
   type ICurrentContainer,
-} from '@/widgets/RESTClient';
+} from '@/widgets/RESTClient/model/containerSwitcher';
 import { setupStore } from '@/shared/store/store';
 
 declare module '@/shared/store/store' {

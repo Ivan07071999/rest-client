@@ -1,9 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { getToken } from 'next-auth/jwt';
 import { NextRequest, NextResponse } from 'next/server';
-
-const locales = ['en', 'ru'];
-const defaultLocale = 'en';
+import { defaultLocale, locales } from '@/shared/i18n/config';
 
 const intlMiddleware = createMiddleware({
   locales,

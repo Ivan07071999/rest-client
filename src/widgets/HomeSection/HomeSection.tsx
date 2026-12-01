@@ -18,11 +18,11 @@ const HomeSection = () => {
   }, [router, status]);
 
   return (
-    <section>
+    <>
       <h1>{t('head')}</h1>
       <p className={styles.description}>{t('description')}</p>
       <p>{t('title')}</p>
-    </section>
+    </>
   );
 };
 

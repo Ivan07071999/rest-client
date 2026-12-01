@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { Header } from '@/widgets/header';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { isAppLocale } from '@/shared/i18n/config';
 import { Footer } from '@/shared/ui';
+import { Header } from '@/widgets/header';
 
 export default async function LocaleLayout({
   children,
@@ -12,26 +14,17 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  if (!locale) {
-    console.error('Locale is undefined');
+  if (!isAppLocale(locale)) {
     notFound();
   }
 
-  let messages;
-  try {
-    messages = (await import(`../../shared/i18n/locales/${locale}.json`))
-      .default;
-  } catch (error: unknown) {
-    if (error instanceof Error) {
-      console.error(`No messages found for locale "${locale}"`);
-    }
-    notFound();
-  }
+  setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Header />
-      {children}
+      <main>{children}</main>
       <Footer />
     </NextIntlClientProvider>
   );

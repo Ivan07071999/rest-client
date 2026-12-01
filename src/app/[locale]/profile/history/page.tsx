@@ -1,30 +1,17 @@
-import { Suspense } from 'react';
 import { getServerSession } from 'next-auth';
 import { getUserHistory } from '@/features/history';
 import { authConfig } from '@/shared/config';
-import { Loader } from '@/shared/ui';
 import History from '@/widgets/History';
 
-async function HistoryContent() {
+export default async function HistoryPage() {
   const session = await getServerSession(authConfig);
+  const userId = session?.user?.id;
 
-  if (!session?.user?.id) {
-    return <div>No history</div>;
+  if (!userId) {
+    return <History />;
   }
 
-  const data = await getUserHistory(Number(session.user.id));
+  const data = await getUserHistory(Number(userId));
 
-  return <History data={data} />;
+  return <History data={data ?? []} />;
 }
-
-const HistoryPage = () => {
-  return (
-    <section>
-      <Suspense fallback={<Loader />}>
-        <HistoryContent />
-      </Suspense>
-    </section>
-  );
-};
-
-export default HistoryPage;
