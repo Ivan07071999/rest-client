@@ -82,7 +82,6 @@ const SendForm = () => {
         dispatch(setResponseStatus(finalStatus));
       }
     } catch (err) {
-      //isError = true;
       console.error('ОШИБКА ЗАПРОСА:', err);
 
       const error = err as ApiError;
@@ -108,7 +107,6 @@ const SendForm = () => {
         isLoading: false,
         isUninitialized: false,
         requestId: '',
-        // error: error,
         data: undefined,
       };
     }

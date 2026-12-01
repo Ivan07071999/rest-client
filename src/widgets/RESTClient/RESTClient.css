@@ -8,9 +8,6 @@
 }
 
 .rest-container {
-  /* display: flex;
-  gap: 2rem;
-  margin: 0 auto; */
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 550px), 1fr));
   gap: 16px;

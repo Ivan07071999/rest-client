@@ -28,5 +28,3 @@ npm run dev
 ```
 
 Приложение откроется на [http://localhost:3000](http://localhost:3000).
-
-Нужны переменные окружения `DATABASE_URL`, `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID` и `GOOGLE_SECRET`.
