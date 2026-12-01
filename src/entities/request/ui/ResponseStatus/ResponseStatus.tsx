@@ -5,7 +5,6 @@ import styles from './ResponseStatus.module.css';
 const ResponseStatus = () => {
   const t = useTranslations('statusCode');
   const { responseStatus } = useAppSelector((state) => state.requestSlice);
-  console.log('resp status', responseStatus);
 
   const statusPrefix = responseStatus ? responseStatus.toString()[0] : '0';
   const statusStyleClass = styles[`status-${statusPrefix}`];

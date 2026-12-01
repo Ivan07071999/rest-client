@@ -27,7 +27,6 @@ export interface ApiError extends Error {
 
 const SendForm = () => {
   const { data: session } = useSession();
-  console.log('сессия', session?.user.id);
 
   const t = useTranslations();
   const dispatch = useAppDispatch();
@@ -51,35 +50,26 @@ const SendForm = () => {
   const { executeRequest } = HandleRequestMethod();
 
   const handleFetchClick = async (): Promise<void> => {
-    console.log('click');
     const url = resolveUrl(inputValue, variablesObj);
-    console.log('URL', url);
 
     const params = {
       url: url,
       headers: headers,
       body: body,
     };
-    console.log('params', params);
 
     let result: QueryResult | ApiResponseData;
     let finalStatus: string | number;
 
     try {
-      console.log('ЗАПУСК МЕТОДА:', currentMethod);
       result = (await executeRequest(currentMethod, url, params)) as
         | QueryResult
         | ApiResponseData;
       if (result.error) {
         throw result;
       }
-      console.log('Catch не отработал');
 
-      console.log('RESULT', result);
       if (result.data) {
-        console.log('Статус ответа:', result.data.status);
-        console.log('Данные:', result.data.payload);
-
         finalStatus = result.data.status;
 
         dispatch(
@@ -98,7 +88,6 @@ const SendForm = () => {
       const error = err as ApiError;
 
       finalStatus = error.error.status || error.response?.status || 500;
-      console.log('err status', finalStatus);
 
       dispatch(setResponseStatus(finalStatus));
 
@@ -131,7 +120,6 @@ const SendForm = () => {
       headers
     );
 
-    console.log('Отправляем в БД:', historyEntry);
     if (session?.user.id)
       await saveHistoryToDataBase(historyEntry, session?.user.id);
   };

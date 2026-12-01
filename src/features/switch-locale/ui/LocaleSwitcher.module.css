@@ -2,28 +2,58 @@
   width: fit-content;
   display: flex;
   align-items: center;
-  font-size: 1rem;
-  gap: 5px;
-  font-size: 14px;
-  color: var(--text);
+  gap: 6px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .select {
-  padding: 4px;
+  height: 36px;
+  padding: 0 8px;
   border-radius: 8px;
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text);
-  background: var(--card-2);
-  padding: 6px;
-  transition: 0.3s ease;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
   cursor: pointer;
-  &:hover {
-    background-color: var(--card);
-  }
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.select:hover {
+  color: var(--text);
+  background: var(--card);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--input-line);
+  outline-offset: 2px;
 }
 
 .option {
   font-size: 0.8rem;
+  color: var(--text);
+  background: var(--card);
+}
+
+@media (max-width: 640px) {
+  .switch-lang-container,
+  .select {
+    min-height: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .switch-lang-container img {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .select {
+    padding-inline: 2px;
+  }
 }

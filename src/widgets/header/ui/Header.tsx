@@ -19,13 +19,13 @@ export const Header = () => {
           <Image className={styles.logo}
             src={logo}
             alt={'logo'}
-            height={30}
             loading="eager"
           />
           <h2>{t('Header.title')}</h2>
         </div>
         <div className={styles.links}>
           <Tabs />
+          <span className={styles.divider} aria-hidden="true" />
           <LocaleSwitcher />
           <Navigation />
         </div>

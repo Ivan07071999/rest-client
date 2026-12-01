@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 import { FormEventHandler, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { MyInput } from '@/shared/ui';
 import './SigninForm.css';
@@ -10,7 +9,6 @@ import GoogleButton from './GoogleButton';
 
 const SigninForm = () => {
   const t = useTranslations('Registration');
-  const router = useRouter();
   const [passwordType, setPasswordType] = useState<string>('password');
   const [error, setError] = useState<string>('');
 
@@ -34,7 +32,6 @@ const SigninForm = () => {
 
     if (res && !res.error) {
       window.location.href = '/profile';
-      //router.push('/profile');
     } else {
       setError('Incorrect login or password');
     }

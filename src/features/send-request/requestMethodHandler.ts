@@ -10,17 +10,6 @@ export interface ApiResult {
   payload: unknown;
 }
 
-interface IApiError {
-  status?: string;
-  data: unknown;
-  error?: {
-    error?: {
-      payload?: unknown;
-      status?: number | string;
-    };
-  };
-}
-
 export type QueryResult = {
   data?: ApiResult;
   error?: {

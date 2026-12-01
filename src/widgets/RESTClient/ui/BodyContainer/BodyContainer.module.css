@@ -37,8 +37,10 @@
   background-color: #2c313c; 
 }
 
-.editor :global(.cm-editor) {
+.editor :global(.cm-editor),
+.editor :global(.cm-scroller) {
   height: 100%;
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 .editor :global(.cm-selectionBackground),

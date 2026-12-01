@@ -1,14 +1,61 @@
 .profile-elements {
-  width: min(100%, 40rem);
+  width: min(100%, 52rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   text-align: center;
   padding: 1rem 0;
 }
 
 .profile-elements h1 {
   font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+.profile-intro {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.profile-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.profile-card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.profile-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.profile-card:hover {
+  background: var(--card-2);
+}
+
+@media (min-width: 760px) {
+  .profile-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

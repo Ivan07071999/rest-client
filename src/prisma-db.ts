@@ -6,16 +6,3 @@ const adapter = new PrismaBetterSqlite3({
 });
 
 export const prisma = new PrismaClient({ adapter });
-
-export async function getUsers() {
-  return prisma.user.findMany({
-    include: { history: true },
-  });
-}
-
-export async function getUser(id: number) {
-  return prisma.user.findUnique({
-    where: { id },
-    include: { history: true },
-  });
-}

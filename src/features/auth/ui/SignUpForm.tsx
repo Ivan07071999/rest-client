@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { MyInput } from '@/shared/ui';
 import './SignUpForm.css';
@@ -63,7 +62,6 @@ const FunctionSchema = () => {
 };
 
 const SignUpForm = () => {
-  const router = useRouter();
   const t = useTranslations('Registration');
   const {
     register,
@@ -91,11 +89,9 @@ const SignUpForm = () => {
         }),
       });
 
-      const result = await response.json();
-      console.log('result', result);
+      await response.json();
 
       if (!response.ok) {
-        console.log('!res.ok');
         setErrorContainer('User was register');
         return;
       }
@@ -107,10 +103,7 @@ const SignUpForm = () => {
       });
 
       if (res && !res.error) {
-        // router.push('/profile');
         window.location.href = '/profile';
-      } else {
-        console.log(res?.error, 'Ошибка регистрации');
       }
     } catch (err) {
       console.error('Ошибка сети:', err);

@@ -30,7 +30,7 @@
 
 .endpoint {
   color: var(--success);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   word-break: break-all;
 }
 

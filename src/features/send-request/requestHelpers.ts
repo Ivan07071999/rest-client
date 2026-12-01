@@ -48,8 +48,6 @@ export const createHistoryEntry = (
   rawBody: string,
   headers: HistoryHeaderItem[] | null
 ) => {
-  console.log('API RESPONSE', apiResponse);
-
   const dataPayload =
     !apiResponse?.isError && apiResponse?.data?.payload
       ? apiResponse.data.payload
@@ -82,8 +80,6 @@ export const saveHistoryToDataBase = async (
   historyEntry: historyEntryType,
   id: number
 ) => {
-  console.log('ID', id);
-
   try {
     const response = await fetch('/api/history/add', {
       method: 'POST',

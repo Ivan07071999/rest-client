@@ -1,5 +1,158 @@
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: contents;
+}
+
+.toggle,
+.burger,
+.backdrop {
+  display: none;
+}
+
+.panel {
+  display: contents;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.burger {
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.burger:hover {
+  color: var(--text);
+  background: var(--card);
+}
+
+.icon,
+.icon::before,
+.icon::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  position: relative;
+  transition: transform 0.15s ease, top 0.15s ease, background 0.15s ease;
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.icon::before {
+  top: -5px;
+}
+
+.icon::after {
+  top: 5px;
+}
+
+.toggle:hover + .burger,
+.toggle:focus-visible + .burger {
+  color: var(--text);
+  background: var(--card);
+}
+
+.toggle:checked + .burger .icon {
+  background: transparent;
+}
+
+.toggle:checked + .burger .icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.toggle:checked + .burger .icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.toggle:focus-visible + .burger {
+  outline: 2px solid var(--input-line);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .tabs {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .toggle {
+    display: block;
+    position: absolute;
+    z-index: 13;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .burger {
+    display: inline-flex;
+    position: relative;
+    z-index: 12;
+  }
+
+  .backdrop {
+    z-index: 10;
+    cursor: default;
+  }
+
+  .toggle:checked ~ .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+  }
+
+  .panel {
+    display: none;
+    position: absolute;
+    z-index: 11;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 11rem;
+    padding: 6px;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .toggle:checked ~ .panel {
+    display: flex;
+  }
+
+  .panel a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .panel a:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
 }

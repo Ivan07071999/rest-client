@@ -1,5 +1,3 @@
-export type HistoryBodyItem = Record<string, string>;
-
 export type HistoryHeaderItem = {
   key: string;
   value: string;

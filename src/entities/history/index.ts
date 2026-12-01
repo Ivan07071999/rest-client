@@ -1,5 +1,4 @@
 export type {
-  HistoryBodyItem,
   HistoryHeaderItem,
   historyEntryType,
 } from './model/types';

@@ -10,10 +10,9 @@ import styles from './Response.module.css';
 
 const Response = () => {
   const t = useTranslations('Response');
-  const { apiData, apiError, apiIsLoading, responseStatus } = useAppSelector(
+  const { apiData, apiIsLoading, responseStatus } = useAppSelector(
     (state) => state.requestSlice
   );
-  console.log('new api data', apiData);
 
   return (
     <div className={styles['response-container']}>

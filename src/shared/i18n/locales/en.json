@@ -1,11 +1,12 @@
 {
   "Header": {
     "title": "REST client",
+    "menu": "Menu",
     "switcher": "Switch language",
     "buttons": {
       "signin": "Sign in",
       "signout": "Sign out",
-      "signUp": "Sing up"
+      "signUp": "Sign up"
     }
   },
   "HomeSection": {
@@ -60,6 +61,15 @@
   },
   "ProfilePage": {
     "head": "Welcome Back",
+    "intro": "Pick where to continue. Send a request, reopen one from history, or set variables for your URLs.",
+    "cards": {
+      "clientTitle": "REST Client",
+      "clientText": "Choose a method, URL, headers and body, then read the response.",
+      "historyTitle": "History",
+      "historyText": "Open a saved request and send it again.",
+      "variablesTitle": "Variables",
+      "variablesText": "Store values and reuse them in request URLs."
+    },
     "tabs": {
       "client": "REST Client",
       "history": "History",

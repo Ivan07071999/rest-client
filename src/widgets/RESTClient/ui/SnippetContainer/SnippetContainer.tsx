@@ -8,13 +8,24 @@ import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { requestSlice } from '@/entities/request';
 import styles from './SnipetContainer.module.css';
 
+const monoFont = 'var(--font-mono), ui-monospace, monospace';
+
 export const myCustomTheme = {
   ...vscDarkPlus,
+  'pre[class*="language-"]': {
+    ...vscDarkPlus['pre[class*="language-"]'],
+    fontFamily: monoFont,
+  },
+  'code[class*="language-"]': {
+    ...vscDarkPlus['code[class*="language-"]'],
+    fontFamily: monoFont,
+  },
   pre: {
     backgroundColor: '#ced8e6ff',
     color: '#c9d1d9',
     borderRadius: '8px',
     fontSize: '14px',
+    fontFamily: monoFont,
     overflow: 'auto',
     height: '100%',
   },
